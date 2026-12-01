@@ -1,0 +1,120 @@
+:root {
+  --motion-control: 120ms;
+  --motion-entry: 160ms;
+  --motion-chart: 220ms;
+  --motion-easing: cubic-bezier(.2,.7,.3,1);
+}
+
+.activity-status {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+.table-scroll > .activity-status {
+  padding: .75rem;
+  margin: 0;
+}
+.activity-spinner {
+  display: inline-block;
+  width: .95em;
+  height: .95em;
+  flex: none;
+  border: 2px solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+}
+.table-placeholder {
+  display: block;
+  width: min(75%, 8rem);
+  min-width: 2rem;
+  height: .75em;
+  border-radius: .25rem;
+  background: currentColor;
+  opacity: .13;
+}
+
+@media screen {
+  :is(.table-scroll,.tech-scroll) tbody:not([aria-hidden]) > tr,
+  main form :is(input, select, textarea),
+  :is(.primary,.secondary,.toolbar-button,.factory-modules a,.factory-section,.factory-page-menu a) {
+    transition: background-color var(--motion-control) ease-out, border-color var(--motion-control) ease-out;
+  }
+  main form label:focus-within {transition:color var(--motion-control) ease-out;}
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  main[data-page-entry="a"] {
+    animation: page-enter-a var(--motion-entry) var(--motion-easing);
+  }
+  main[data-page-entry="b"] {
+    animation: page-enter-b var(--motion-entry) var(--motion-easing);
+  }
+  main form, .activity-status {
+    animation: appear var(--motion-entry) var(--motion-easing);
+  }
+  .toolbar-panel:not([hidden]), .factory-page-menu:not([hidden]),
+  .form-disclosure[open] > :not(summary) {
+    animation: form-reveal var(--motion-entry) var(--motion-easing);
+  }
+  .factory-modules a[aria-current]::after {
+    animation: module-indicator var(--motion-entry) var(--motion-easing);
+  }
+  .factory-section > svg, .factory-hero .primary > svg, .factory-page-link > svg {
+    transition:transform var(--motion-control) var(--motion-easing);
+  }
+  .factory-page-link:is(:hover,:focus-visible) > svg {transform:translateX(3px);}
+  .factory-shell :is(.primary,.secondary):not(:disabled):active {transform:translateY(1px);}
+  .factory-shell :is(.primary,.secondary) {
+    transition: transform var(--motion-control) var(--motion-easing), background-color var(--motion-control), border-color var(--motion-control);
+  }
+  :is([role="alert"], .notice, .alert, .field-error, .workflow-message) {
+    animation: feedback-enter var(--motion-entry) var(--motion-easing);
+  }
+  :is(.table-scroll,.tech-scroll) > table {
+    animation: table-enter var(--motion-entry) var(--motion-easing);
+  }
+  .activity-spinner {
+    animation: activity-spin 700ms linear 4;
+  }
+  .form-reveal {animation: form-reveal var(--motion-entry) var(--motion-easing);}
+  .form-disclosure > summary svg {transition:transform var(--motion-entry) var(--motion-easing);}
+  :is(.target-chart-fill,.workspace-breakdown-track i,.plant-chart-bar) {
+    animation: chart-enter var(--motion-chart) var(--motion-easing);
+    transition: transform var(--motion-chart) var(--motion-easing);
+  }
+}
+
+@keyframes page-enter-a {
+  from {opacity:.72;transform:translateY(8px);}
+  to {opacity:1;transform:none;}
+}
+@keyframes page-enter-b {
+  from {opacity:.72;transform:translateY(8px);}
+  to {opacity:1;transform:none;}
+}
+@keyframes module-indicator {
+  from {transform:scaleX(.3);opacity:.55;}
+  to {transform:scaleX(1);opacity:1;}
+}
+@keyframes activity-spin {
+  to {transform:rotate(360deg);}
+}
+@keyframes appear {
+  from {opacity:.6;}
+  to {opacity:1;}
+}
+@keyframes feedback-enter {
+  from {opacity:.65;transform:translateY(3px);}
+  to {opacity:1;transform:translateY(0);}
+}
+@keyframes form-reveal {
+  from {opacity:.68;transform:translateY(4px);}
+  to {opacity:1;transform:none;}
+}
+@keyframes table-enter {
+  from {opacity:.85;}
+  to {opacity:1;}
+}
+@keyframes chart-enter {
+  from {transform:scaleX(0);}
+}

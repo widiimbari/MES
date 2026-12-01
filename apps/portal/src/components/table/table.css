@@ -1,0 +1,176 @@
+.mes-grid { min-width:0; width:100%; }
+.mes-grid-tools, .mes-grid-fields {
+  display:flex; align-items:center; gap:.55rem; flex-wrap:wrap;
+}
+.mes-grid-tools { padding:.6rem .85rem; border-bottom:1px solid var(--rule); }
+.mes-grid-tools > input { width:min(18rem,100%); }
+.mes-grid-tools input, .mes-grid-tools select { min-height:2rem; max-width:100%; }
+.mes-grid-fields label { display:flex; align-items:center; gap:.45rem; }
+.mes-grid-tools button { min-height:2rem; }
+.mes-grid-footer {
+  display:flex; align-items:center; flex-wrap:wrap; gap:.5rem .9rem;
+  padding:.5rem .9rem; border-block-start:1px solid var(--rule);
+  color:var(--muted); font-size:.82rem; font-variant-numeric:tabular-nums;
+}
+.grid-page-summary { margin-inline-end:auto; }
+.mes-grid-footer :is(select,button,input) { scroll-margin-block:.75rem; }
+.grid-page-size,.grid-page-jump { display:inline-flex; align-items:center; gap:.4rem; }
+.mes-grid-footer label { color:var(--muted); font-size:inherit; font-weight:500; white-space:nowrap; }
+.mes-grid-footer .grid-page-size select,
+.mes-grid-footer .grid-page-jump input {
+  width:auto; min-height:2rem; margin:0; padding:.2rem .45rem;
+  border:1px solid var(--line); border-radius:.4rem;
+  color:var(--ink); background-color:var(--surface); font:inherit; font-weight:600;
+}
+.mes-grid-footer .grid-page-size select {cursor:pointer;}
+.grid-pager {
+  display:inline-flex; flex-wrap:wrap; align-items:center; max-width:100%; gap:.12rem;
+  padding:.15rem; border:1px solid var(--line); border-radius:.6rem;
+  background:var(--surface);
+}
+.grid-pager button {
+  display:inline-grid; place-items:center; flex:none; min-width:2rem; min-height:2rem;
+  padding:0 .3rem; border:0; border-radius:.38rem; background:transparent;
+  color:var(--ink); font:inherit; font-weight:600;
+}
+.grid-pager button:not([aria-disabled="true"],:disabled,[aria-current="page"]):hover {background:var(--wash);}
+.grid-pager button[aria-current="page"] {background:var(--action); color:var(--action-text,#fff);}
+.grid-pager button:is([aria-disabled="true"],:disabled) {color:var(--muted); opacity:.55; cursor:default;}
+.grid-pager .previous svg {transform:rotate(90deg);}
+.grid-pager .next svg {transform:rotate(-90deg);}
+.grid-pager button:focus-visible {position:relative; outline:2px solid var(--focus); outline-offset:-2px;}
+.grid-pager button[aria-current="page"]:focus-visible {outline:2px solid var(--surface);outline-offset:-4px;}
+.grid-page-jump { gap:.3rem; padding-inline:.25rem; }
+.mes-grid-footer .grid-page-jump input { width:auto; max-width:7ch; padding-inline:.15rem; text-align:center; }
+.grid-page-count {white-space:nowrap;}
+.mes-grid-footer:has(.grid-page-summary:only-child) {min-height:2rem;}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .grid-pager button {transition:color var(--motion-control) ease, background-color var(--motion-control) ease;}
+  .grid-pager button:not([aria-disabled="true"],:disabled):active {transform:translateY(1px);}
+}
+@media(max-width:640px) {
+  .mes-grid-tools, .mes-grid-footer { padding:.5rem .65rem; }
+  .mes-grid-tools > input { flex:1; min-width:8rem; }
+  .mes-grid-fields { width:100%; }
+  .mes-grid-fields label { flex-wrap:wrap; }
+  .mes-grid-footer { gap:.45rem .65rem; }
+}
+@media(pointer:coarse){
+  .grid-pager button {min-width:2.75rem;min-height:2.75rem;}
+  .mes-grid-footer :is(.grid-page-size select,.grid-page-jump input) {min-height:2.75rem;}
+}
+
+/* Unified interactive affordance for clickable data & actions inside all data tables.
+ * - No underlines on table links/actions in normal, hover, focus, or active states.
+ * - Preserves table row dividers (border-bottom on cells) and keeps prose links underlined outside tables.
+ * - Uses CSS-masked ::after chevron with empty alt (content: "" / "") so serial/barcode selection/copy
+ *   never includes icon text and High Contrast / forced-colors renders reliably. */
+table :is(td, th[scope="row"]) :is(a[href], button.text-action, button.unit-link, button.pm-link, a.text-action, a.unit-link, a.text-link, a.pm-link),
+table :is(td, th[scope="row"]) :is(a[href], button.text-action, button.unit-link, button.pm-link, a.text-action, a.unit-link, a.text-link, a.pm-link):is(:hover, :focus, :focus-visible, :active) {
+  text-decoration: none;
+}
+
+/* Detail/navigation links & row-select buttons inside table cells */
+table :is(td, th[scope="row"]) a[href]:not(.primary, .secondary),
+table tbody th[scope="row"] button.text-action {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  min-block-size: 1.9rem;
+  padding: .18rem .45rem;
+  margin-inline-start: -.45rem;
+  border-radius: .375rem;
+  color: var(--accent);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+  text-align: start;
+}
+
+table :is(td, th[scope="row"]) a[href]:not(.primary, .secondary)::after,
+table tbody th[scope="row"] button.text-action::after {
+  content: "" / "";
+  display: inline-block;
+  flex: none;
+  inline-size: .78rem;
+  block-size: .78rem;
+  background-color: currentColor;
+  forced-color-adjust: none;
+  opacity: .72;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3.5 10.5 8 6 12.5'/%3E%3C/svg%3E");
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+}
+
+table :is(td, th[scope="row"]) a[href]:not(.primary, .secondary):is(:hover, :focus-visible),
+table tbody th[scope="row"] button.text-action:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--accent) 11%, var(--surface));
+  color: var(--accent);
+}
+
+table :is(td, th[scope="row"]) a[href]:not(.primary, .secondary):is(:hover, :focus-visible)::after,
+table tbody th[scope="row"] button.text-action:is(:hover, :focus-visible)::after {
+  opacity: 1;
+}
+
+table :is(td, th[scope="row"]) :is(a[href], button):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Row-level action buttons & action links inside table cells */
+table :is(td, th[scope="row"]) :is(.row-actions, .wo-replacement-row-actions, .eng-power-check-row-actions) :is(a[href], button.text-action, button.pm-link),
+table td :is(button.text-action, button.pm-link) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .35rem;
+  min-block-size: 1.95rem;
+  padding: .24rem .62rem;
+  margin-inline-start: 0;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: .8125rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+table td :is(button.text-action, button.pm-link)::after,
+table :is(td, th[scope="row"]) :is(.row-actions, .wo-replacement-row-actions, .eng-power-check-row-actions) :is(a[href], button.text-action, button.pm-link)::after {
+  content: none;
+}
+
+table td :is(button.text-action, button.pm-link):hover:not(:disabled),
+table :is(.row-actions, .wo-replacement-row-actions, .eng-power-check-row-actions) :is(a[href], button.text-action, button.pm-link):hover:not(:disabled) {
+  background: var(--wash);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+table .row-actions {
+  gap: .45rem;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  table :is(td, th[scope="row"]) :is(a[href], button.text-action, button.pm-link) {
+    transition: background-color var(--motion-control, .15s) ease, border-color var(--motion-control, .15s) ease, color var(--motion-control, .15s) ease;
+  }
+  table :is(td, th[scope="row"]) a[href]:not(.primary, .secondary)::after,
+  table tbody th[scope="row"] button.text-action::after {
+    transition: transform var(--motion-control, .15s) ease, opacity var(--motion-control, .15s) ease;
+  }
+  table :is(td, th[scope="row"]) a[href]:not(.primary, .secondary):is(:hover, :focus-visible)::after,
+  table tbody th[scope="row"] button.text-action:is(:hover, :focus-visible)::after {
+    transform: translateX(2px);
+  }
+}
+
+@media (pointer: coarse) {
+  table :is(td, th[scope="row"]) :is(a[href]:not(.primary, .secondary), button.text-action, button.pm-link) {
+    min-block-size: 2.75rem;
+  }
+}

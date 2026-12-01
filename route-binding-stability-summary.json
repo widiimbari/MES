@@ -1,0 +1,20 @@
+[
+  {
+    "run": 1,
+    "case": "C:\\Users\\hexing-9\\AppData\\Local\\Temp\\opencode\\mes-route-binding-r1-o4q6r5xn",
+    "status": "PASS",
+    "exit_code": 0
+  },
+  {
+    "run": 2,
+    "case": "C:\\Users\\hexing-9\\AppData\\Local\\Temp\\opencode\\mes-route-binding-r2-hmb0avhw",
+    "status": "PASS",
+    "exit_code": 0
+  },
+  {
+    "run": 3,
+    "case": "C:\\Users\\hexing-9\\AppData\\Local\\Temp\\opencode\\mes-route-binding-r3-2dpd1aky",
+    "status": "PASS",
+    "exit_code": 0
+  }
+]

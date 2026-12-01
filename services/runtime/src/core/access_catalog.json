@@ -1,0 +1,13 @@
+[
+  {"module":"warehouse_stock_read","actions":["warehouse.stock.read","notification.stock.read"],"scope":"verified_lot_site","guard":"portal.stock_rows: explicit stock register mandate per site or eligible stock observation at home site; GET registers/stock, warehouse/stock-lots, exact detail, and inbox stock-lot","events":[],"status":"enforced"},
+  {"module":"planning_wo_read","actions":["planning.read"],"scope":"verified_wo_site","guard":"registers.rs and unit_usage.sql / portal.planning_wo_read; no replacement action or detail","events":[],"status":"enforced"},
+  {"module":"access","actions":["access.manage","routing.manage","access.audit"],"scope":"site","guard":"access.rs / portal.configure / portal.has_perm","events":[],"status":"enforced"},
+  {"module":"replacement","actions":["replacement.read","replacement.request","replacement.decide"],"scope":"site_and_request_relationship","guard":"commands.rs::execute, tracking.rs, portal.visible/can_decide/wo_perm","events":["replacement.requested","replacement.approved","replacement.rejected"],"status":"enforced"},
+  {"module":"personal_inbox","actions":["own.list","own.open","own.mark_read"],"scope":"current_recipient_only","guard":"access.rs / portal.deliveries","events":[],"status":"enforced"},
+  {"module":"engineering","actions":["engineering.create","engineering.edit","engineering.release","engineering.delete"],"scope":"legacy_global_command_and_domain_validation","guard":"commands.rs::Command::permission + execute (model, route, catalog, plan, power check)","events":[],"status":"enforced_writes"},
+  {"module":"planning","actions":["planning.create","planning.edit","planning.release","planning.delete"],"scope":"legacy_global_command_and_domain_validation","guard":"commands.rs::Command::permission + execute (WO, allocation, material requests, record actions)","events":[],"status":"enforced_writes"},
+  {"module":"warehouse","actions":["warehouse.edit","warehouse.delete","warehouse.release"],"scope":"legacy_global_command_and_domain_validation","guard":"commands.rs::Command::permission + execute (material edit/delete, approve, issue)","events":[],"status":"enforced_writes"},
+  {"module":"production","actions":["production.create"],"scope":"legacy_global_command_and_domain_validation","guard":"commands.rs::Command::permission + execute (receive, item operation, station fixture)","events":[],"status":"enforced_writes"},
+  {"module":"legacy_reporting","actions":[],"scope":"not_a_site_authorization_matrix","guard":"registers/dashboard/trace: legacy reporting, no general row-permission claim","events":[],"status":"gap"},
+  {"module":"quality_hr_mobile_escalation","actions":[],"scope":"proposed","guard":null,"events":[],"status":"not_connected"}
+]

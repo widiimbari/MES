@@ -1,0 +1,1 @@
+{"private":true,"name":"mes-e2e","version":"0.1.0","type":"module","scripts":{"test":"node web-m1.mjs --parameters --hms --planning","test:database":"node portal-database.mjs","test:engineering":"node engineering.mjs"},"devDependencies":{"playwright":"^1.56.1"}}

@@ -1,0 +1,9 @@
+tests/
+build/
+dist/
+docs/
+services/runtime/target/
+apps/portal/node_modules/
+apps/portal/src/
+apps/portal/scripts/
+apps/portal/dist/

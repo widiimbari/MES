@@ -1,0 +1,10 @@
+.git
+.git/**
+apps/portal/node_modules
+services/runtime/target
+build
+dist
+tests
+docs
+*.log
+*.tmp

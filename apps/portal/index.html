@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en" data-appearance="light">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <meta name="color-scheme" content="light"/>
+  <script>
+    try {
+      if (localStorage.getItem("mes.appearance") === "dark") {
+        document.documentElement.dataset.appearance = "dark";
+        document.querySelector('meta[name="color-scheme"]').content = "dark";
+      }
+    } catch { /* Storage is optional. */ }
+  </script>
+  <title>Hexing MES</title>
+</head>
+<body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body>
+</html>

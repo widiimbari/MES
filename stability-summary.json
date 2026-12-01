@@ -1,0 +1,128 @@
+﻿[
+    {
+        "Run":  1,
+        "Test":  "command-sequence",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\hexing-9\\Documents\\Codex\\MES\\stability-r1-command-sequence.log",
+        "Tail":  "Γ£ö MES ordering contract: explicit source-order keys apply only when present, new rows sort by runtime row_id without fabricating order keys (0.277ms)\nΓ£ö MES identity contract: CMDGROUP/GROUPINDEX is never row identity; duplicate group/index pairs stay distinct by runtime row_id (0.2106ms)\nΓ£ö clonePlanLine and copyFunctionPlanToDraft preserve source_item_id, source revision/protocol reference, and cross-protocol draft-review warning across copy + save + reload (2.0184ms)\nΓ£ö validateOfficialFunctionPlan rejects invalid or duplicate runtime row_id even when editable values.ID labels are unique (0.2144ms)\nΓä╣ tests 51\nΓä╣ suites 0\nΓä╣ pass 51\nΓä╣ fail 0\nΓä╣ cancelled 0\nΓä╣ skipped 0\nΓä╣ todo 0\nΓä╣ duration_ms 237.0167"
+    },
+    {
+        "Run":  1,
+        "Test":  "official-editor",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\hexing-9\\Documents\\Codex\\MES\\stability-r1-official-editor.log",
+        "Tail":  "PASS 22601 official Released view: 25 commands, 0 source items, no MES-SOURCE-MARKER, exact Source row ID (90000), raw WAITTIME \u00270025\u0027 (no unit), order 0 \u0026 QA-DUP at 22/46\nPASS Official draft UI edit -\u003e POST function_plan -\u003e read back in new read-only browser session (row_id 90000, Write Data updated, raw WAITTIME \u00270025\u0027)\nPASS complete 25-route copy catalog, bounded reads, explicit 503/wrong-model retry, stable selection, zero POST\nPASS invalid Execution Way on Save opens row editor, focuses invalid select with alert description, and sends zero POST\nPASS Copy 3 grids preserving destination metadata, numeric tuple order (0,50,2)-\u003e(0,50,10)-\u003e(1,1,4), Read mode, raw WAITTIME \u00270025\u0027, and historical WO QA-FP-1 untouched\nPASS command-only with valid MES evaluator PASS copy + UUID/values.ID Source row ID + raw CMDGROUP 1000 + GROUPINDEX 0 fallback + duplicate QA-DUP + raw WAITTIME \u00270025\u0027 -\u003e Save -\u003e fresh client readback\nPASS 3700 zh-CN/en/id Command Type labels + 3800 Project Name lookup, duplicate labels, out-of-catalog \u0026 saved language retention on edit, save, readback, and copy\nPASS execution_profile (IEC/DLMS, r1 vs comparison/live station), item MES/source ID + position/dependency, explicit command test_item_id only, and legacy revision without metadata (0 mutations)"
+    },
+    {
+        "Run":  1,
+        "Test":  "control-ux",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\hexing-9\\Documents\\Codex\\MES\\stability-r1-control-ux.log",
+        "Tail":  "PASS meter-types revision detail UX, section borders, spacing, dark mode, and 390px mobile layout\nPASS legacy Control 3 strict read-only across step, Function Plan, point, expected, bind/unbind, remove, and release (zero POST)\nPASS 409 GET-only recovery (configure/point/expected), provenance preservation, row_id/source_id sort alignment, and Control 0/1/2\nPASS migration 0040 provenance round-trip (equal-ID \u0026 no-values.ID row_id preservation, order \u0026 test_item_id intact) and ROUTE_STEP_POSITION_CONFLICT 409 recovery\nPASS WO pinned route_version_id/model_revision_id primary authority, mismatch canonicalization, unallocated state, and explicit register fallback\nPASS i18n switching (en / id / zh-CN) preserves labels on meter-types revision view\nPASS simulator TechnicsEditor strict read-only (click \u0026 Enter zero revision) and ReleaseConfiguration legacy 3/4 flags\nALL CHECKS PASSED"
+    },
+    {
+        "Run":  1,
+        "Test":  "3800",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\hexing-9\\Documents\\Codex\\MES\\stability-r1-3800.log",
+        "Tail":  "Γ£ö P2-03 3800 117-code picker, P2-08 MES preview + UNSUPPORTED notice, P2-09 copy warning, and responsive read-only dialog (3784.8244ms)\nΓä╣ tests 1\nΓä╣ suites 0\nΓä╣ pass 1\nΓä╣ fail 0\nΓä╣ cancelled 0\nΓä╣ skipped 0\nΓä╣ todo 0\nΓä╣ duration_ms 4189.2537"
+    },
+    {
+        "Run":  1,
+        "Test":  "409",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\hexing-9\\Documents\\Codex\\MES\\stability-r1-409.log",
+        "Tail":  "PASS P2: 409 review blocks station unbind \u0026 route mutations, preserves LOCAL-UNSAVED, Use my draft + explicit Save\nPASS P2: Use server version + explicit Save, cross-route isolation, Released \u0026 Archived protection\nPASS P3: 409 retry GET preserves focus while pending, deduplicates double Enter, recovers to alert, respects Tab move\nALL PASS function-plan-409-draft-protection"
+    },
+    {
+        "Run":  1,
+        "Test":  "saved-dialog",
+        "ExitCode":  1,
+        "Log":  "C:\\Users\\hexing-9\\Documents\\Codex\\MES\\stability-r1-saved-dialog.log",
+        "Tail":  "    ^\n\nlocator.waitFor: Timeout 7000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole(\u0027dialog\u0027) to be visible\u001b[22m\n\n    at C:\\Users\\hexing-9\\Documents\\Codex\\MES\\tests\\e2e\\saved-function-plan-dialog.mjs:360:16 {\n  log: [ \"  - waiting for getByRole(\u0027dialog\u0027) to be visible\" ],\n  name: \u0027TimeoutError\u0027\n}\n\nNode.js v24.11.1"
+    },
+    {
+        "Run":  2,
+        "Test":  "command-sequence",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\hexing-9\\Documents\\Codex\\MES\\stability-r2-command-sequence.log",
+        "Tail":  "Γ£ö MES ordering contract: explicit source-order keys apply only when present, new rows sort by runtime row_id without fabricating order keys (0.306ms)\nΓ£ö MES identity contract: CMDGROUP/GROUPINDEX is never row identity; duplicate group/index pairs stay distinct by runtime row_id (0.1829ms)\nΓ£ö clonePlanLine and copyFunctionPlanToDraft preserve source_item_id, source revision/protocol reference, and cross-protocol draft-review warning across copy + save + reload (1.5647ms)\nΓ£ö validateOfficialFunctionPlan rejects invalid or duplicate runtime row_id even when editable values.ID labels are unique (0.206ms)\nΓä╣ tests 51\nΓä╣ suites 0\nΓä╣ pass 51\nΓä╣ fail 0\nΓä╣ cancelled 0\nΓä╣ skipped 0\nΓä╣ todo 0\nΓä╣ duration_ms 168.2978"
+    },
+    {
+        "Run":  2,
+        "Test":  "official-editor",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\hexing-9\\Documents\\Codex\\MES\\stability-r2-official-editor.log",
+        "Tail":  "PASS 22601 official Released view: 25 commands, 0 source items, no MES-SOURCE-MARKER, exact Source row ID (90000), raw WAITTIME \u00270025\u0027 (no unit), order 0 \u0026 QA-DUP at 22/46\nPASS Official draft UI edit -\u003e POST function_plan -\u003e read back in new read-only browser session (row_id 90000, Write Data updated, raw WAITTIME \u00270025\u0027)\nPASS complete 25-route copy catalog, bounded reads, explicit 503/wrong-model retry, stable selection, zero POST\nPASS invalid Execution Way on Save opens row editor, focuses invalid select with alert description, and sends zero POST\nPASS Copy 3 grids preserving destination metadata, numeric tuple order (0,50,2)-\u003e(0,50,10)-\u003e(1,1,4), Read mode, raw WAITTIME \u00270025\u0027, and historical WO QA-FP-1 untouched\nPASS command-only with valid MES evaluator PASS copy + UUID/values.ID Source row ID + raw CMDGROUP 1000 + GROUPINDEX 0 fallback + duplicate QA-DUP + raw WAITTIME \u00270025\u0027 -\u003e Save -\u003e fresh client readback\nPASS 3700 zh-CN/en/id Command Type labels + 3800 Project Name lookup, duplicate labels, out-of-catalog \u0026 saved language retention on edit, save, readback, and copy\nPASS execution_profile (IEC/DLMS, r1 vs comparison/live station), item MES/source ID + position/dependency, explicit command test_item_id only, and legacy revision without metadata (0 mutations)"
+    },
+    {
+        "Run":  2,
+        "Test":  "control-ux",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\hexing-9\\Documents\\Codex\\MES\\stability-r2-control-ux.log",
+        "Tail":  "PASS meter-types revision detail UX, section borders, spacing, dark mode, and 390px mobile layout\nPASS legacy Control 3 strict read-only across step, Function Plan, point, expected, bind/unbind, remove, and release (zero POST)\nPASS 409 GET-only recovery (configure/point/expected), provenance preservation, row_id/source_id sort alignment, and Control 0/1/2\nPASS migration 0040 provenance round-trip (equal-ID \u0026 no-values.ID row_id preservation, order \u0026 test_item_id intact) and ROUTE_STEP_POSITION_CONFLICT 409 recovery\nPASS WO pinned route_version_id/model_revision_id primary authority, mismatch canonicalization, unallocated state, and explicit register fallback\nPASS i18n switching (en / id / zh-CN) preserves labels on meter-types revision view\nPASS simulator TechnicsEditor strict read-only (click \u0026 Enter zero revision) and ReleaseConfiguration legacy 3/4 flags\nALL CHECKS PASSED"
+    },
+    {
+        "Run":  2,
+        "Test":  "3800",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\hexing-9\\Documents\\Codex\\MES\\stability-r2-3800.log",
+        "Tail":  "Γ£ö P2-03 3800 117-code picker, P2-08 MES preview + UNSUPPORTED notice, P2-09 copy warning, and responsive read-only dialog (3378.194ms)\nΓä╣ tests 1\nΓä╣ suites 0\nΓä╣ pass 1\nΓä╣ fail 0\nΓä╣ cancelled 0\nΓä╣ skipped 0\nΓä╣ todo 0\nΓä╣ duration_ms 3724.2894"
+    },
+    {
+        "Run":  2,
+        "Test":  "409",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\hexing-9\\Documents\\Codex\\MES\\stability-r2-409.log",
+        "Tail":  "PASS P2: 409 review blocks station unbind \u0026 route mutations, preserves LOCAL-UNSAVED, Use my draft + explicit Save\nPASS P2: Use server version + explicit Save, cross-route isolation, Released \u0026 Archived protection\nPASS P3: 409 retry GET preserves focus while pending, deduplicates double Enter, recovers to alert, respects Tab move\nALL PASS function-plan-409-draft-protection"
+    },
+    {
+        "Run":  2,
+        "Test":  "saved-dialog",
+        "ExitCode":  1,
+        "Log":  "C:\\Users\\hexing-9\\Documents\\Codex\\MES\\stability-r2-saved-dialog.log",
+        "Tail":  "    ^\n\nlocator.waitFor: Timeout 7000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole(\u0027dialog\u0027) to be visible\u001b[22m\n\n    at C:\\Users\\hexing-9\\Documents\\Codex\\MES\\tests\\e2e\\saved-function-plan-dialog.mjs:360:16 {\n  log: [ \"  - waiting for getByRole(\u0027dialog\u0027) to be visible\" ],\n  name: \u0027TimeoutError\u0027\n}\n\nNode.js v24.11.1"
+    },
+    {
+        "Run":  3,
+        "Test":  "command-sequence",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\hexing-9\\Documents\\Codex\\MES\\stability-r3-command-sequence.log",
+        "Tail":  "Γ£ö MES ordering contract: explicit source-order keys apply only when present, new rows sort by runtime row_id without fabricating order keys (0.3195ms)\nΓ£ö MES identity contract: CMDGROUP/GROUPINDEX is never row identity; duplicate group/index pairs stay distinct by runtime row_id (0.2332ms)\nΓ£ö clonePlanLine and copyFunctionPlanToDraft preserve source_item_id, source revision/protocol reference, and cross-protocol draft-review warning across copy + save + reload (1.7374ms)\nΓ£ö validateOfficialFunctionPlan rejects invalid or duplicate runtime row_id even when editable values.ID labels are unique (0.1963ms)\nΓä╣ tests 51\nΓä╣ suites 0\nΓä╣ pass 51\nΓä╣ fail 0\nΓä╣ cancelled 0\nΓä╣ skipped 0\nΓä╣ todo 0\nΓä╣ duration_ms 174.2958"
+    },
+    {
+        "Run":  3,
+        "Test":  "official-editor",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\hexing-9\\Documents\\Codex\\MES\\stability-r3-official-editor.log",
+        "Tail":  "PASS 22601 official Released view: 25 commands, 0 source items, no MES-SOURCE-MARKER, exact Source row ID (90000), raw WAITTIME \u00270025\u0027 (no unit), order 0 \u0026 QA-DUP at 22/46\nPASS Official draft UI edit -\u003e POST function_plan -\u003e read back in new read-only browser session (row_id 90000, Write Data updated, raw WAITTIME \u00270025\u0027)\nPASS complete 25-route copy catalog, bounded reads, explicit 503/wrong-model retry, stable selection, zero POST\nPASS invalid Execution Way on Save opens row editor, focuses invalid select with alert description, and sends zero POST\nPASS Copy 3 grids preserving destination metadata, numeric tuple order (0,50,2)-\u003e(0,50,10)-\u003e(1,1,4), Read mode, raw WAITTIME \u00270025\u0027, and historical WO QA-FP-1 untouched\nPASS command-only with valid MES evaluator PASS copy + UUID/values.ID Source row ID + raw CMDGROUP 1000 + GROUPINDEX 0 fallback + duplicate QA-DUP + raw WAITTIME \u00270025\u0027 -\u003e Save -\u003e fresh client readback\nPASS 3700 zh-CN/en/id Command Type labels + 3800 Project Name lookup, duplicate labels, out-of-catalog \u0026 saved language retention on edit, save, readback, and copy\nPASS execution_profile (IEC/DLMS, r1 vs comparison/live station), item MES/source ID + position/dependency, explicit command test_item_id only, and legacy revision without metadata (0 mutations)"
+    },
+    {
+        "Run":  3,
+        "Test":  "control-ux",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\hexing-9\\Documents\\Codex\\MES\\stability-r3-control-ux.log",
+        "Tail":  "PASS meter-types revision detail UX, section borders, spacing, dark mode, and 390px mobile layout\nPASS legacy Control 3 strict read-only across step, Function Plan, point, expected, bind/unbind, remove, and release (zero POST)\nPASS 409 GET-only recovery (configure/point/expected), provenance preservation, row_id/source_id sort alignment, and Control 0/1/2\nPASS migration 0040 provenance round-trip (equal-ID \u0026 no-values.ID row_id preservation, order \u0026 test_item_id intact) and ROUTE_STEP_POSITION_CONFLICT 409 recovery\nPASS WO pinned route_version_id/model_revision_id primary authority, mismatch canonicalization, unallocated state, and explicit register fallback\nPASS i18n switching (en / id / zh-CN) preserves labels on meter-types revision view\nPASS simulator TechnicsEditor strict read-only (click \u0026 Enter zero revision) and ReleaseConfiguration legacy 3/4 flags\nALL CHECKS PASSED"
+    },
+    {
+        "Run":  3,
+        "Test":  "3800",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\hexing-9\\Documents\\Codex\\MES\\stability-r3-3800.log",
+        "Tail":  "Γ£ö P2-03 3800 117-code picker, P2-08 MES preview + UNSUPPORTED notice, P2-09 copy warning, and responsive read-only dialog (3437.1909ms)\nΓä╣ tests 1\nΓä╣ suites 0\nΓä╣ pass 1\nΓä╣ fail 0\nΓä╣ cancelled 0\nΓä╣ skipped 0\nΓä╣ todo 0\nΓä╣ duration_ms 3761.7573"
+    },
+    {
+        "Run":  3,
+        "Test":  "409",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\hexing-9\\Documents\\Codex\\MES\\stability-r3-409.log",
+        "Tail":  "PASS P2: 409 review blocks station unbind \u0026 route mutations, preserves LOCAL-UNSAVED, Use my draft + explicit Save\nPASS P2: Use server version + explicit Save, cross-route isolation, Released \u0026 Archived protection\nPASS P3: 409 retry GET preserves focus while pending, deduplicates double Enter, recovers to alert, respects Tab move\nALL PASS function-plan-409-draft-protection"
+    },
+    {
+        "Run":  3,
+        "Test":  "saved-dialog",
+        "ExitCode":  1,
+        "Log":  "C:\\Users\\hexing-9\\Documents\\Codex\\MES\\stability-r3-saved-dialog.log",
+        "Tail":  "    ^\n\nlocator.waitFor: Timeout 7000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole(\u0027dialog\u0027) to be visible\u001b[22m\n\n    at C:\\Users\\hexing-9\\Documents\\Codex\\MES\\tests\\e2e\\saved-function-plan-dialog.mjs:360:16 {\n  log: [ \"  - waiting for getByRole(\u0027dialog\u0027) to be visible\" ],\n  name: \u0027TimeoutError\u0027\n}\n\nNode.js v24.11.1"
+    }
+]

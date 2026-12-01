@@ -1,0 +1,142 @@
+{
+  "source": "HX.BASE_CODEMX",
+  "code_id": "3700",
+  "archive_date": "2026-11-06",
+  "items": [
+    {
+      "code": "370000",
+      "name": "部规约",
+      "english_name": "MinistryProtocol"
+    },
+    {
+      "code": "370001",
+      "name": "IEC",
+      "english_name": "IEC"
+    },
+    {
+      "code": "370002",
+      "name": "终端浙规",
+      "english_name": "TerminalZheJiangProtocol"
+    },
+    {
+      "code": "370003",
+      "name": "终端国网",
+      "english_name": "TerminalStateGrid"
+    },
+    {
+      "code": "370004",
+      "name": "IEC(E模式)规约",
+      "english_name": "IEC(EMode)Protocol"
+    },
+    {
+      "code": "370005",
+      "name": "DLMS规约",
+      "english_name": "DLMS Protocol"
+    },
+    {
+      "code": "370006",
+      "name": "ModBus规约",
+      "english_name": "ModBusProtocol"
+    },
+    {
+      "code": "370007",
+      "name": "DLT645-2007",
+      "english_name": "DLT645-2007"
+    },
+    {
+      "code": "370008",
+      "name": "DLMS规约HDLC模式",
+      "english_name": "DLMS HDLC model"
+    },
+    {
+      "code": "370009",
+      "name": "终端国网376",
+      "english_name": "终端国网376"
+    },
+    {
+      "code": "370010",
+      "name": "巴西规约",
+      "english_name": "BrazilProtocal"
+    },
+    {
+      "code": "370011",
+      "name": "IEC可设波特率",
+      "english_name": "IEC可设波特率"
+    },
+    {
+      "code": "370017",
+      "name": "DLMS规约HDLC模式带加密",
+      "english_name": "DLMS规约HDLC模式带加密"
+    },
+    {
+      "code": "370018",
+      "name": "DLMS规约E模式带加密",
+      "english_name": "DLMS规约E模式带加密"
+    },
+    {
+      "code": "370020",
+      "name": "Zigbee规约",
+      "english_name": "Zigbee规约"
+    },
+    {
+      "code": "370022",
+      "name": "DLMS规约E模式(加密机)",
+      "english_name": "DLMS规约E模式(加密机)"
+    },
+    {
+      "code": "370023",
+      "name": "DLMS规约HDLC模式(加密机)",
+      "english_name": "DLMS规约HDLC模式(加密机)"
+    },
+    {
+      "code": "370025",
+      "name": "DLMS规约HDLC模式带加密(低级)",
+      "english_name": "DLMS规约HDLC模式带加密(低级)"
+    },
+    {
+      "code": "370026",
+      "name": "DLMS规约E模式带加密(低级)",
+      "english_name": "DLMS规约E模式带加密(低级)"
+    },
+    {
+      "code": "370027",
+      "name": "ABNT(本地模式)",
+      "english_name": "ABNT(本地模式)"
+    },
+    {
+      "code": "370028",
+      "name": "ABNT(远程模式)",
+      "english_name": "ABNT(远程模式)"
+    },
+    {
+      "code": "370030",
+      "name": "DLMS规约韩国HDLC模式带加密(低级)",
+      "english_name": "DLMS规约韩国HDLC模式带加密(低级)"
+    },
+    {
+      "code": "370031",
+      "name": "ANSI规约",
+      "english_name": "ANSI"
+    },
+    {
+      "code": "370032",
+      "name": "ysq645规约",
+      "english_name": "ysq645规约"
+    },
+    {
+      "code": "370038",
+      "name": "迅龙规约(无校验)",
+      "english_name": "迅龙规约(无校验)"
+    },
+    {
+      "code": "370040",
+      "name": "海兴645",
+      "english_name": "海兴645"
+    },
+    {
+      "code": "370043",
+      "name": "DLMS COSEM规约",
+      "english_name": "DLMS COSEM规约"
+    }
+  ]
+}

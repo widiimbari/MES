@@ -1,0 +1,26 @@
+import assert from "node:assert/strict";
+import { isOpen, makeNgExamples, moveNgCase } from "../../apps/portal/src/workflows/ngCaseFlow.ts";
+
+const [first, older] = makeNgExamples();
+assert.ok(new Date(older.events[0].time) < new Date(first.events[0].time));
+assert.equal(isOpen(older), true);
+assert.throws(() => moveNgCase(first, "pass", "Tidak diizinkan"), /belum tersedia/);
+let sample = moveNgCase(first, "start", "Diterima teknisi");
+assert.throws(() => moveNgCase(sample, "handover", " "), /Isi temuan/);
+sample = moveNgCase(sample, "handover", "Sambungan diperbaiki");
+assert.throws(() => moveNgCase(sample, "pass", "Belum disetujui QC"), /belum tersedia/);
+const rejected = moveNgCase(sample, "reject", "Kerusakan tidak dapat diperbaiki");
+assert.equal(isOpen(rejected), false);
+sample = moveNgCase(sample, "approve", "Bukti lengkap");
+const fail = moveNgCase(sample, "fail", "Masih NG");
+assert.equal(fail.status, "hold");
+assert.ok(fail.events.some(event => event.label === "Retest NG"));
+assert.throws(() => moveNgCase(fail, "pass", "Izin sebelumnya sudah terpakai"), /belum tersedia/);
+sample = moveNgCase(sample, "pass", "Komunikasi terverifikasi");
+assert.equal(sample.status, "released");
+assert.equal(isOpen(sample), false);
+assert.equal(sample.events[0].label, "Uji pertama NG · Hold");
+assert.deepEqual(sample.events.map(event => event.actor), ["Test Station", "Repair Station", "Repair Station", "Quality", "Test Station"]);
+assert.deepEqual([first, older, sample].filter(isOpen).map(item => item.barcode), [first.barcode, older.barcode]);
+assert.throws(() => moveNgCase(sample, "start", "Sudah lulus"), /belum tersedia/);
+console.log("PASS antrean lama, guard retest, hold berulang, penolakan dan riwayat FPY.");

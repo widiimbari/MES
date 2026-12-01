@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tur MES · Dari model ke riwayat meter</title>
+<style>
+:root{color-scheme:light;--ink:#182832;--muted:#43565e;--accent:#006459;--line:#ceddd9;--paper:#f6faf8}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.58 system-ui,sans-serif}a{color:var(--accent);text-underline-offset:.18em}a:focus-visible,[tabindex]:focus-visible{outline:3px solid #006459;outline-offset:4px}main{max-width:55rem;margin:auto;padding:clamp(1rem,4vw,3rem)}h1,h2,h3,p,li{overflow-wrap:anywhere}h1,h2{line-height:1.15;letter-spacing:-.035em}h1{font-size:clamp(2.15rem,7vw,4rem);margin:.35rem 0 .7rem}h2{font-size:clamp(1.65rem,5vw,2.7rem);margin:.35rem 0 .7rem}h3{font-size:1rem;margin-bottom:.3rem}p,ul,ol,dl{margin:.5rem 0 1rem}li+li{margin-top:.35rem}.eyebrow{color:var(--accent);font-size:.8rem;font-weight:750;letter-spacing:.09em;text-transform:uppercase}.muted{color:var(--muted)}.path,.note{padding:.7rem .95rem;border-left:3px solid var(--accent);background:#eaf4ef}.path{font-weight:700}.nav{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.55rem;border-top:1px solid var(--line);padding-top:.9rem}.nav a,.start{display:inline-flex;align-items:center;min-height:44px;padding:.38rem .72rem;border:1px solid var(--line);border-radius:.35rem;font-weight:650}.nav a:hover,.start:hover{background:#e0eee8}.nav .next,.start{background:var(--accent);color:white}.nav .next:hover,.start:hover{background:#004c43}.toc{padding-left:1.6rem}.toc a{display:inline-block;padding:.3rem .1rem}dt{font-weight:700}dd{margin:0 0 .8rem}code{background:#e6efec;padding:.05em .2em;border-radius:.15rem}article{padding-bottom:1rem}article:not(#indeks){display:none}article:target{display:block}main:has(article:target:not(#indeks)) #indeks{display:none}footer{margin-top:1rem;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:.7rem}
+main article[id]:target{display:block!important}
+@media print{main{max-width:none;padding:0}main article[id],main:has(article:target:not(#indeks)) #indeks{display:block}.nav,.start{display:none}article+article{border-top:1px solid #aaa;padding-top:1rem}h2{break-after:avoid}}
+</style>
+</head>
+<body>
+<main>
+<article id="indeks" tabindex="-1">
+  <p class="eyebrow">Panduan pengguna baru · MES</p>
+  <h1>Dari model ke riwayat meter</h1>
+  <p>Ikuti perjalanan satu tipe meter: Engineering menyiapkan rute, Planning mengalokasikan nomor dan merilis perintah kerja, lalu Production dan Quality membaca perjalanan unitnya.</p>
+  <p class="note"><strong>Contoh latihan, bukan data produksi:</strong> tipe <code>METER-TUR</code>, rute <code>RUTE-TUR</code> revisi 1, dan dua WO yang kita sebut <code>WO-A</code> serta <code>WO-B</code>. Kita ikuti satu meter dari WO-A: barcode <code>TUR-0001</code>, serial <code>00000001</code>. Ini nama panggilan untuk tur; gunakan nomor yang benar-benar diterbitkan di lingkungan latihan, jangan mencari atau mengetik kode contoh ke portal produksi.</p>
+  <a class="start" href="#katalog">Mulai tur →</a>
+  <h2>Daftar isi</h2>
+  <nav aria-label="Pemberhentian tur"><ol class="toc">
+    <li><a href="#katalog">Kenali Katalog proses</a></li><li><a href="#model">Buka model meter</a></li><li><a href="#rute">Susun urutan rute</a></li><li><a href="#resep">Periksa Function Plan dan station</a></li><li><a href="#rilis-rute">Rilis model dan rute</a></li><li><a href="#planning">Alokasikan nomor dan rilis WO</a></li><li><a href="#rute-wo">Baca rute per WO</a></li><li><a href="#unit">Telusuri perjalanan satu unit</a></li><li><a href="#perbaikan">Baca riwayat NG dan perbaikan</a></li><li><a href="#penggantian">Ajukan dan putuskan penggantian</a></li>
+  </ol></nav>
+  <h2>Peta fungsi per peran</h2>
+  <p class="muted">Peran di bawah menunjukkan siapa biasanya memakai layar, bukan jaminan akses. Tombol tulis bergantung pada izin akun dan status dokumen.</p>
+  <dl>
+    <dt>Engineering</dt><dd><a href="#katalog">Master Data: Katalog proses, Katalog fungsi uji</a> untuk melihat daftar; <a href="#model">Model produk</a> untuk spesifikasi dan BOM; <a href="#rute">Rute model &amp; proses</a> untuk urutan; <a href="#resep">Konfigurasi Uji</a> untuk resep dan station; <a href="#rilis-rute">rilis model/rute</a> untuk mengunci revisi.</dd>
+    <dt>Planning / PPIC</dt><dd><a href="#planning">Work Orders: Buat WO, Daftar WO</a> untuk alokasi dan peninjauan rilis; <a href="#unit">Draf &amp; Atribut WO: Draf WO</a> untuk membuka detail dan melihat nomor; <a href="#rute-wo">Rute per WO</a> untuk memeriksa revisi; <a href="#penggantian">panel penggantian pada detail WO</a> untuk pengajuan dan keputusan yang terpisah.</dd>
+    <dt>Production / operator</dt><dd><a href="#unit">Pelaksanaan: Mulai Produksi dan Verifikasi unit</a> untuk pemeriksaan; <a href="#perbaikan">Stations: Test Station dan Repair Station</a> untuk membaca catatan lokal. Nama menu bukan bukti bahwa portal dapat menjalankan uji atau menulis perbaikan.</dd>
+    <dt>Quality</dt><dd><a href="#unit">Penelusuran → Telusuri unit</a> untuk hasil per barcode; <a href="#perbaikan">NG &amp; Perbaikan: Unit NG dan Verifikasi perbaikan</a> untuk membaca catatan.</dd>
+    <dt>Admin</dt><dd><strong>Manajemen Akun → Peran &amp; Izin</strong> untuk melihat daftar akses pada portal berbasis database. Jika tombol tidak ada, minta pengecekan peran; tur ini tidak mengajarkan perubahan akses.</dd>
+  </dl>
+  <p><a href="#sumber">Batas panduan dan sumber lokal</a></p>
+</article>
+<article id="katalog" tabindex="-1">
+  <p class="eyebrow">01 / 10 · Engineering</p><h2>Kenali Katalog proses</h2>
+  <p>Sebelum menyusun rute <code>METER-TUR</code>, cari langkah yang sudah dikenal MES. Katalog berisi pilihan proses; urutannya ditentukan di rute model, bukan di katalog.</p>
+  <p class="path">Engineering → Master Data → Katalog proses</p>
+  <ol><li>Cari proses dari tabel. Dalam contoh ini kita butuh pemeriksaan visual dan uji fungsi; pakai kode dan nama yang tersedia di data latihan.</li><li>Catat kode dan nama yang cocok. Jika ingin melihat daftar resep, buka <strong>Katalog fungsi uji</strong>; itu bukan tempat menentukan urutan rute.</li></ol>
+  <p><strong>Hasil:</strong> Anda tahu proses mana yang mau dipakai. Jika tidak ada, bersihkan filter dan minta Engineering memeriksa katalog; jangan mengganti dengan proses yang tidak sesuai.</p>
+  <nav class="nav" aria-label="Navigasi pemberhentian 1"><a href="#indeks">← Sebelumnya · Daftar isi</a><a class="next" href="#model">Lanjut · Model meter →</a></nav>
+</article>
+<article id="model" tabindex="-1">
+  <p class="eyebrow">02 / 10 · Engineering</p><h2>Buka model meter</h2>
+  <p>Engineering memakai layar ini untuk memastikan spesifikasi dan revisi tipe meter sebelum menyusun rute. Model adalah <em>tipe</em>, bukan satu meter fisik.</p>
+  <p class="path">Engineering → Master Data → Model produk</p>
+  <ol><li>Buka kode model latihan dari daftar. Lihat nama, <strong>Revisi</strong>, status dan BOM, yaitu daftar komponen.</li><li>Jika membuat model latihan baru dan berizin, klik <strong>Tambah model produk</strong>, isi identitas dan spesifikasi yang diminta untuk keluarga meter, lalu <strong>Simpan</strong>. Buka kembali dan pastikan model berstatus Draft (draf).</li><li>Gunakan model draf untuk persiapan. Jangan edit langsung revisi Released (dirilis); perubahan dilakukan pada revisi draf berikutnya.</li></ol>
+  <p><strong>Hasil:</strong> identitas serta revisi model benar. Jika tombol tambah tidak ada, gunakan model latihan yang disiapkan atau minta akses; jangan mengganti model produksi.</p>
+  <nav class="nav" aria-label="Navigasi pemberhentian 2"><a href="#katalog">← Sebelumnya</a><a href="#indeks">Daftar isi</a><a class="next" href="#rute">Lanjut · Urutan rute →</a></nav>
+</article>
+<article id="rute" tabindex="-1">
+  <p class="eyebrow">03 / 10 · Engineering</p><h2>Susun urutan rute</h2>
+  <p>Engineer menetapkan urutan proses untuk model sebelum rilis: contoh, pemeriksaan visual di posisi 10, uji fungsi di posisi 20.</p>
+  <p class="path">Engineering → Rute model &amp; proses → Rute per model atau Rute &amp; kontrol</p>
+  <ol><li>Pilih model dan revisinya. Buka draf rute yang ada atau klik <strong>Buat draf rute</strong> bila tersedia. Untuk mengubah rute yang sudah Released, gunakan <strong>Buat revisi rute</strong> bila tersedia.</li><li>Buka <strong>Tambah langkah proses</strong>. Klik kode proses yang akan ditambahkan. <strong>Klik ini langsung menambahkan langkah ke draf</strong>; bukan sekadar memilih filter.</li><li>Di daftar <strong>Urutan proses</strong>, buka langkah. Pada <strong>Pengaturan langkah</strong>, isi <strong>Urutan</strong> dengan posisi yang tidak bentrok, periksa <strong>Prosedur</strong> dan <strong>Flow Control</strong>, lalu klik <strong>Simpan langkah</strong>. Ulangi untuk langkah berikutnya.</li></ol>
+  <p class="note"><strong>Flow Control:</strong> 0 Observasi, 1 Berurutan, 2 Masuk langsung. Control 3/4 dari data lama tidak didukung dan hanya dibaca; bukan pilihan untuk dijalankan.</p>
+  <p><strong>Hasil:</strong> urutan yang dibuka ulang sesuai rancangan. Jika ditolak karena posisi sudah dipakai, pilih posisi kosong; jika versi berubah, muat ulang dan periksa ulang sebelum menyimpan.</p>
+  <nav class="nav" aria-label="Navigasi pemberhentian 3"><a href="#model">← Sebelumnya</a><a href="#indeks">Daftar isi</a><a class="next" href="#resep">Lanjut · Resep dan station →</a></nav>
+</article>
+<article id="resep" tabindex="-1">
+  <p class="eyebrow">04 / 10 · Engineering</p><h2>Periksa Function Plan dan station</h2>
+  <p>Engineer menetapkan apa yang diuji pada langkah dan di station mana langkah bisa dipakai. Urutan proses di rute berbeda dari urutan item di dalam resep.</p>
+  <p class="path">Draf rute → pilih langkah uji → Function Plan</p>
+  <ol><li>Untuk mengikat resep yang tersedia, buka <strong>Pilih Function Plan</strong>, pilih revisi resep, lalu klik <strong>Simpan langkah</strong>. Sekadar memilih belum menerapkan resep.</li><li>Untuk menyiapkan isi pada draf, buka <strong>Buat Function Plan</strong> atau <strong>Ubah Function Plan</strong>. Sesuaikan isi yang berlaku untuk protokolnya, misalnya perintah dan titik uji. Bila perlu, urutkan baris di editor lalu klik <strong>Simpan Function Plan</strong>. Buka kembali untuk memeriksa isi dan urutan.</li><li>Pada bagian station di langkah, pilih station dan profil operasi yang kompatibel, lalu klik <strong>Simpan ikatan station</strong>. <strong>Konfigurasi Uji → Resep &amp; titik uji</strong> dan <strong>Station &amp; bench</strong> adalah daftar rujukan pada portal berbasis database.</li></ol>
+  <p><strong>Hasil:</strong> langkah menampilkan revisi resep, station dan profil yang dimaksud. Jika pasangan station/profil tidak tersedia, minta Engineering memeriksa konfigurasi; jangan memilih pengganti sembarang. Ganti filter, bahasa, atau pilihan biasa tidak menyimpan data.</p>
+  <nav class="nav" aria-label="Navigasi pemberhentian 4"><a href="#rute">← Sebelumnya</a><a href="#indeks">Daftar isi</a><a class="next" href="#rilis-rute">Lanjut · Rilis rute →</a></nav>
+</article>
+<article id="rilis-rute" tabindex="-1">
+  <p class="eyebrow">05 / 10 · Engineering · pemberi rilis</p><h2>Rilis model dan rute</h2>
+  <p>Pemberi rilis mengunci revisi siap pakai. Rilis model/BOM dan rilis rute adalah tindakan terpisah; keduanya bukan rilis WO.</p>
+  <p class="path">Detail Model produk → rilis model/BOM → detail draf rute → rilis revisi</p>
+  <ol><li>Jika revisi model masih Draft, periksa spesifikasi dan daftar komponen, klik <strong>Rilis model dan BOM</strong>, lalu tinjau dialog <strong>Tinjau rilis model &amp; BOM</strong> sebelum <strong>Konfirmasi rilis</strong>.</li><li>Di draf rute, klik <strong>Rilis revisi rute</strong>. Di <strong>Tinjau rilis rute</strong>, cocokkan model, revisi rute, resep terikat, station dan profil. Jika lengkap dan benar, klik <strong>Konfirmasi rilis</strong> sekali.</li><li>Buka kembali rute dan pastikan statusnya Released. Planning bisa memilih revisi ini untuk WO-A dan WO-B; <strong>tidak perlu merilis rute yang sama setiap kali membuat WO</strong>.</li></ol>
+  <p class="note"><strong>Jika rute berisi salinan Function Plan:</strong> salinan lintas protokol hanya boleh ditinjau sebagai draf dan rilisnya diblokir. Untuk salinan seprotokol, reviewer lokal pernah menemukan judul perintah dan waktu tunggu tidak tampil di dialog. Bila isi yang perlu disetujui tidak terlihat, pilih <strong>Batal</strong> dan minta Engineering/QA memeriksa build. Tur utama memakai rute tanpa salinan.</p>
+  <p><strong>Hasil:</strong> revisi terkunci dan bisa dipakai untuk Planning bila seri identitasnya siap. Jika rilis ditolak atau versi berubah, buka data terkini, periksa pesan dan tinjau ulang; jangan konfirmasi berulang.</p>
+  <nav class="nav" aria-label="Navigasi pemberhentian 5"><a href="#resep">← Sebelumnya</a><a href="#indeks">Daftar isi</a><a class="next" href="#planning">Lanjut · Planning →</a></nav>
+</article>
+<article id="planning" tabindex="-1">
+  <p class="eyebrow">06 / 10 · Planning / PPIC</p><h2>Alokasikan nomor dan rilis WO</h2>
+  <p>Planner memilih model, rute dan seri identitas untuk menerbitkan barcode serta serial. Pemberi rilis WO kemudian membuka order untuk produksi.</p>
+  <p class="path">Planning → Work Orders → Buat WO</p>
+  <ol><li>Di tabel <strong>Model, rute, dan seri identitas</strong>, pilih <code>METER-TUR</code> dengan <code>RUTE-TUR</code> revisi 1 dan seri latihan yang cocok. Isi <strong>Tanggal target selesai</strong> dan <strong>Target</strong> (misalnya 1 untuk WO-A), lalu klik <strong>Buat WO dan alokasikan nomor</strong>.</li><li>Catat nomor WO yang diterbitkan. Klik <strong>Tinjau rilis WO</strong> pada hasil simpan, atau dari <strong>Daftar WO</strong> jika tersedia. Anda juga bisa mencari nomornya di <strong>Planning → Draf &amp; Atribut WO → Draf WO</strong>. Di detail, cocokkan rute, target, <strong>Unit teralokasi</strong>, <strong>Rentang barcode</strong> dan <strong>Rentang serial</strong>. Alokasi saja masih Draft.</li><li>Dengan izin rilis, klik <strong>Rilis WO → Konfirmasi rilis</strong> setelah memeriksa nomor WO pada dialog. Baca ulang status Released. Rilis WO tidak mengeluarkan material atau otomatis memulai produksi; material tetap ditangani per sesi lewat permintaan material (MR).</li><li>Buat WO-B terpisah dengan revisi rute yang sama bila konfigurasi masih berlaku. Tidak perlu rilis ulang rute; setiap WO punya alokasinya sendiri. Tur ini tidak mengikuti unit WO-B.</li></ol>
+  <p><strong>Hasil:</strong> dua WO dengan nomor sendiri dan rute yang sama. Bila pilihan model/rute tidak muncul atau alokasi/rilis ditolak, periksa status rilis, seri yang sesuai dan kapasitasnya, jumlah alokasi terhadap target, serta izin. Muat ulang jika konflik; jangan membuat WO baru untuk menutupi hasil simpan yang belum pasti.</p>
+  <nav class="nav" aria-label="Navigasi pemberhentian 6"><a href="#rilis-rute">← Sebelumnya</a><a href="#indeks">Daftar isi</a><a class="next" href="#rute-wo">Lanjut · Rute per WO →</a></nav>
+</article>
+<article id="rute-wo" tabindex="-1">
+  <p class="eyebrow">07 / 10 · Engineering, Planning, operator</p><h2>Baca rute per WO</h2>
+  <p>Sebelum bekerja atau memeriksa anomali, lihat instruksi yang terikat pada WO tersebut, bukan sekadar revisi terbaru pada model.</p>
+  <p class="path">Detail WO → Rute per WO, atau Engineering → Rute per WO</p>
+  <ol><li>Buka WO-A. Cocokkan nomor WO, model, kode rute dan revisinya, lalu baca <strong>Urutan proses</strong>. Periksa resep per langkah jika terikat.</li><li>Buka WO-B dan cocokkan bahwa keduanya memakai revisi 1 pada contoh ini. Bila Engineering kelak melepas revisi 2, kedua WO yang sudah terikat tetap memakai revisi awal. WO baru dapat memakai revisi 2 jika dipilih dan layak.</li></ol>
+  <p><strong>Hasil:</strong> Anda tahu versi instruksi tiap WO. Jika layar menawarkan rute pembanding, itu hanya untuk melihat perbedaan, bukan memindahkan WO lama. Jika rute tidak muncul, periksa nomor dan alokasi WO dahulu.</p>
+  <nav class="nav" aria-label="Navigasi pemberhentian 7"><a href="#planning">← Sebelumnya</a><a href="#indeks">Daftar isi</a><a class="next" href="#unit">Lanjut · Perjalanan unit →</a></nav>
+</article>
+<article id="unit" tabindex="-1">
+  <p class="eyebrow">08 / 10 · Planning, Production, Quality</p><h2>Telusuri perjalanan satu unit</h2>
+  <p>Planning memeriksa nomor yang dialokasikan. Operator dan Quality memeriksa perjalanan serta hasil uji <em>satu meter</em>. Resep dipakai bersama, hasil tes tidak.</p>
+  <ol><li>Di detail WO-A pada <strong>Draf WO</strong>, gunakan <strong>Cari barcode atau serial → Cari</strong>. Coba barcode <code>TUR-0001</code>, lalu serial <code>00000001</code> (nama contoh) tanpa menghapus nol di depan. Cocokkan keduanya dengan satu unit, bukan dua meter. Jika mencari di WO-B, jangan mengharapkan baris WO-A.</li><li>Baca status pada daftar. <strong>Belum dikonfirmasi di station</strong> berarti nomor tercatat dari Planning, belum ada pengesahan pasangan barcode–serial fisik; <strong>bukan nomor bebas</strong>. <strong>Perlu verifikasi</strong> dan <strong>Diblokir</strong> meminta Anda membaca alasannya, bukan menukar atau memakai ulang nomor.</li><li>Buka <strong>Quality → Penelusuran → Telusuri unit</strong>. Isi <strong>Barcode unit</strong> dan klik <strong>Cari unit</strong>. Cocokkan <strong>Nomor seri</strong>, <strong>Work order</strong> dan <strong>Riwayat pengujian unit</strong>. Baca station, item, siklus dan hasil; asal material atau pengiriman hanya tampil jika datanya tercatat.</li></ol>
+  <p><strong>Hasil:</strong> alokasi dan riwayat yang ditemukan tidak tercampur dengan meter/WO lain. Bila belum ada hasil station, artinya tidak ada hasil yang terlihat untuk barcode itu, bukan PASS. Periksa barcode, WO dan filter; eskalasi jika fisik tidak cocok dengan catatan. Daftar nomor ini tidak punya aksi pindah serial.</p>
+  <nav class="nav" aria-label="Navigasi pemberhentian 8"><a href="#rute-wo">← Sebelumnya</a><a href="#indeks">Daftar isi</a><a class="next" href="#perbaikan">Lanjut · NG dan perbaikan →</a></nav>
+</article>
+<article id="perbaikan" tabindex="-1">
+  <p class="eyebrow">09 / 10 · Operator perbaikan dan Quality</p><h2>Baca riwayat NG dan perbaikan</h2>
+  <p>Misalkan uji fungsi meter WO-A menghasilkan NG (tidak lulus). <strong>Satu NG tidak otomatis Scrap.</strong> Periksa catatan unit dan tindak lanjutnya, bukan langsung meminta nomor baru.</p>
+  <p class="path">Quality → NG &amp; Perbaikan → Unit NG / Verifikasi perbaikan · Production → Stations → Repair Station</p>
+  <ol><li>Di <strong>Unit NG</strong>, cari barcode dari WO-A bila tercatat. Kembali ke <strong>Telusuri unit</strong> untuk membaca hasil gagal dan siklus uji pada meter tersebut.</li><li>Lihat catatan yang tersedia di <strong>Repair Station</strong> atau <strong>Verifikasi perbaikan</strong>. Pada portal berbasis database yang diperiksa, ini daftar baca, bukan petunjuk klik untuk menyetujui perbaikan atau menetapkan Scrap.</li><li>Bila ada perbaikan dan uji ulang, cocokkan dengan unit yang sama; jangan hitung uji ulang sebagai meter tambahan. Ikuti prosedur Quality yang berlaku untuk keputusan tahan, uji ulang, atau Scrap resmi.</li></ol>
+  <p><strong>Hasil:</strong> Anda tahu apa yang gagal dan apakah ada tindak lanjut yang tercatat. Jika catatan belum ada, teruskan ke Quality dengan nomor WO dan barcode. Lanjut ke penggantian hanya jika Scrap resmi sudah tercatat, bukan sekadar karena uji NG atau label rusak.</p>
+  <nav class="nav" aria-label="Navigasi pemberhentian 9"><a href="#unit">← Sebelumnya</a><a href="#indeks">Daftar isi</a><a class="next" href="#penggantian">Lanjut · Penggantian →</a></nav>
+</article>
+<article id="penggantian" tabindex="-1">
+  <p class="eyebrow">10 / 10 · Planning / pemberi keputusan terpisah</p><h2>Ajukan dan putuskan penggantian</h2>
+  <p>Ini cabang lanjutan jika meter yang sama akhirnya punya Scrap resmi yang disetujui dan tercatat. Penggantian bukan cara mengubah meter menjadi Scrap. Form lulus uji portal lokal dengan dua akun berbeda, tetapi belum diterapkan ke produksi dan masih menunggu verifikasi independen. Gunakan langkah ini hanya pada portal latihan yang sudah memiliki form tersebut.</p>
+  <p class="path">Planning → Draf &amp; Atribut WO → Draf WO → detail WO-A → Penggantian meter rusak (resmi 0056)</p>
+  <ol><li>Pemohon buka <strong>Ajukan penggantian meter rusak</strong>. Cari barcode atau serial meter asal, klik <strong>Cari</strong>, pilih meter asal dan isi alasan. Periksa WO dan pasangan nomor, klik <strong>Ajukan penggantian → Konfirmasi ajukan</strong>. WO harus Released atau sedang produksi; unit harus Scrapped dengan catatan Scrap resmi.</li><li>Permohonan <strong>Menunggu keputusan</strong> belum menerbitkan nomor. Pemberi keputusan yang berbeda dari pemohon membuka permohonan, memilih <strong>Setujui</strong> atau <strong>Tolak</strong>, menulis alasan dan mengonfirmasi pilihannya.</li><li>Jika <strong>Disetujui</strong>, baca pasangan nomor baru. Di daftar penelusuran baca-saja, baris meter lama menampilkan <strong>Digantikan oleh</strong> dan baris meter baru menampilkan <strong>Menggantikan</strong>. Pilih <strong>Lihat detail penggantian</strong> untuk melihat permohonan dan keputusan. Nomor lama tidak dipindah atau dipakai ulang. Jika <strong>Ditolak</strong>, tidak ada nomor baru. Unit pengganti bukan hasil PASS.</li></ol>
+  <p class="note">Gunakan form penggantian resmi, bukan <strong>Supplement</strong> (penambahan kuota nomor) atau daftar penelusuran yang hanya untuk membaca.</p>
+  <p><strong>Hasil:</strong> satu permohonan dengan keputusan yang tercatat, terpisah dari keputusan Scrap. Jika tindakan tidak tersedia atau ditolak, periksa status WO, bukti Scrap, izin dan pemisahan pemberi keputusan. Jika data berubah, muat ulang dan tinjau ulang, jangan konfirmasi berulang.</p>
+  <nav class="nav" aria-label="Navigasi pemberhentian 10"><a href="#perbaikan">← Sebelumnya</a><a href="#indeks">Daftar isi</a><a class="next" href="#sumber">Batas dan sumber →</a></nav>
+</article>
+<article id="sumber" tabindex="-1">
+  <p class="eyebrow">Rujukan</p><h2>Batas panduan dan sumber lokal</h2>
+  <ul><li><strong>Dicocokkan dengan sumber:</strong> nama menu dari <code>apps/portal/src/factoryModules.ts</code>; layar berbasis database dari <code>workflows/DatabaseWorkspace.tsx</code>. Bukan petunjuk simulator.</li><li><strong>Engineering:</strong> <code>EngineeringModel.tsx</code> dan <code>OrderRouteReview.tsx</code>; kekurangan dialog salinan dicatat di <code>review-copy-1c917b2b/hasil-review.md</code>.</li><li><strong>Planning:</strong> <code>WorkOrderDraftWorkspace.tsx</code> dan <code>qa-release-0054-8c0e9717/hasil-qa.md</code> (rilis diuji melalui browser dan layanan lokal). Status Released tidak sama dengan sudah menerima material atau sedang produksi.</li><li><strong>Unit:</strong> <code>Trace.tsx</code>, <code>orders/DeliveryTrace.tsx</code>, dan <code>mes-fe-wo-units-1d5c2b5e/hasil-frontend-wo-units.md</code> (daftar WO baca-saja diuji pada database privat). Itu bukan uji pengesahan pasangan fisik di station.</li><li><strong>Penggantian:</strong> label dari <code>WorkOrderReplacementsPanel.tsx</code> dan <code>WorkOrderDraftWorkspace.tsx</code>; uji portal lokal dua akun di <code>mes-fe-replacement-0056-d3c45cd5/hasil-frontend-replacement-0056.md</code>; aturan API/database di <code>mes-replacement-7bd67159/QA.md</code>.</li></ul>
+  <p><strong>Belum diverifikasi:</strong> build yang dipakai di produksi, akses akun riil, pengesahan pasangan fisik di station, serta satu pengujian terpadu yang menempuh seluruh tur. Tidak mencakup operasi perangkat, PIMS live, atau penerapan aplikasi.</p>
+  <p><strong>Keputusan diperlukan sebelum dipakai sebagai SOP:</strong> pemilik proses menentukan build latihan dan peran yang diberi akses, serta memastikan isi salinan resep dapat ditinjau sebelum rilis. Gunakan prosedur Quality yang berlaku di lokasi untuk Repair/Scrap.</p>
+  <nav class="nav" aria-label="Navigasi rujukan"><a href="#penggantian">← Sebelumnya</a><a href="#indeks">Kembali ke daftar isi</a></nav>
+</article>
+<footer>28 November 2026 · v1.1 · Draft untuk review PM / QA · Pemilik: Documentation Engineer MES</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,32 @@
+﻿[
+    {
+        "Test":  "unit-ordering",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\hexing-9\\Documents\\Codex\\MES\\post-patch-unit-ordering.log"
+    },
+    {
+        "Test":  "official-editor",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\hexing-9\\Documents\\Codex\\MES\\post-patch-official-editor.log"
+    },
+    {
+        "Test":  "control-ux",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\hexing-9\\Documents\\Codex\\MES\\post-patch-control-ux.log"
+    },
+    {
+        "Test":  "3800",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\hexing-9\\Documents\\Codex\\MES\\post-patch-3800.log"
+    },
+    {
+        "Test":  "409",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\hexing-9\\Documents\\Codex\\MES\\post-patch-409.log"
+    },
+    {
+        "Test":  "core-postgres",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\hexing-9\\Documents\\Codex\\MES\\post-patch-core-postgres.log"
+    }
+]

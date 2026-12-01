@@ -1,0 +1,38 @@
+﻿[
+    {
+        "Run":  1,
+        "Test":  "saved-dialog-isolated",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\hexing-9\\Documents\\Codex\\MES\\saved-dialog-isolated-r1.log"
+    },
+    {
+        "Run":  1,
+        "Test":  "unified-browser-api-postgres",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\hexing-9\\Documents\\Codex\\MES\\unified-trace-r1.log"
+    },
+    {
+        "Run":  2,
+        "Test":  "saved-dialog-isolated",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\hexing-9\\Documents\\Codex\\MES\\saved-dialog-isolated-r2.log"
+    },
+    {
+        "Run":  2,
+        "Test":  "unified-browser-api-postgres",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\hexing-9\\Documents\\Codex\\MES\\unified-trace-r2.log"
+    },
+    {
+        "Run":  3,
+        "Test":  "saved-dialog-isolated",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\hexing-9\\Documents\\Codex\\MES\\saved-dialog-isolated-r3.log"
+    },
+    {
+        "Run":  3,
+        "Test":  "unified-browser-api-postgres",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\hexing-9\\Documents\\Codex\\MES\\unified-trace-r3.log"
+    }
+]

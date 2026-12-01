@@ -1,0 +1,592 @@
+{
+  "source": "HX.BASE_CODEMX",
+  "code_id": "3800",
+  "archive_date": "2026-11-06",
+  "items": [
+    {
+      "code": "3800A6",
+      "name": "Multi_ParaSetandCheck",
+      "english_name": "Multi_ParaSetandCheck"
+    },
+    {
+      "code": "3800AB",
+      "name": "多表位_秒脉冲测试",
+      "english_name": "多表位_秒脉冲测试"
+    },
+    {
+      "code": "3800C3",
+      "name": "多表位_外销DLMS单相修正电压电流",
+      "english_name": "多表位_外销DLMS单相修正电压电流"
+    },
+    {
+      "code": "3800C4",
+      "name": "多表位_外销DLMS单相修正功率增益",
+      "english_name": "多表位_外销DLMS单相修正功率增益"
+    },
+    {
+      "code": "3800C5",
+      "name": "多表位_外销DLMS单相修正功率相位",
+      "english_name": "多表位_外销DLMS单相修正功率相位"
+    },
+    {
+      "code": "3800CC",
+      "name": "多表位_外销三相伊朗功率测试",
+      "english_name": "多表位_外销三相伊朗功率测试"
+    },
+    {
+      "code": "3800CD",
+      "name": "多表位_外销单相546X校大电流",
+      "english_name": "多表位_外销单相546X校大电流"
+    },
+    {
+      "code": "3800CE",
+      "name": "多表位_外销单相546X校Ib点",
+      "english_name": "Multi_ExportSale546XSingleCalIb"
+    },
+    {
+      "code": "3800CF",
+      "name": "多表位_外销430单相修正增益和偏移",
+      "english_name": "多表位_外销430单相修正增益和偏移"
+    },
+    {
+      "code": "3800D0",
+      "name": "多表位_外销430单相修正相位",
+      "english_name": "多表位_外销430单相修正相位"
+    },
+    {
+      "code": "3800D1",
+      "name": "多表位_外销430单相比对功率误差",
+      "english_name": "多表位_外销430单相比对功率误差"
+    },
+    {
+      "code": "3800D9",
+      "name": "多表位_TDK单相脉冲校表",
+      "english_name": "多表位_TDK单相脉冲校表"
+    },
+    {
+      "code": "3800DB",
+      "name": "多表位_脉冲检验误差值",
+      "english_name": "多表位_脉冲检验误差值"
+    },
+    {
+      "code": "3800DC",
+      "name": "多表位_外销单相锰铜5460修正电压电流",
+      "english_name": "Multi_ExportSale5460SingleCalVoltageAndCurrent"
+    },
+    {
+      "code": "3800DD",
+      "name": "多表位_秒脉冲测试32768频率修正",
+      "english_name": "多表位_秒脉冲测试32768频率修正"
+    },
+    {
+      "code": "3800E6",
+      "name": "多表位_TDK单相三线校表",
+      "english_name": "多表位_TDK单相三线校表"
+    },
+    {
+      "code": "3800E7",
+      "name": "多表位_外销430两相三线功率校表",
+      "english_name": "多表位_外销430两相三线功率校表"
+    },
+    {
+      "code": "3800E8",
+      "name": "多表位_TDK单相三线统一校表",
+      "english_name": "多表位_TDK单相三线统一校表"
+    },
+    {
+      "code": "3800E9",
+      "name": "多表位_TDK单相频率修正",
+      "english_name": "多表位_TDK单相频率修正"
+    },
+    {
+      "code": "3800EA",
+      "name": "多表位_TDK三相Modbus校大电流",
+      "english_name": "多表位_TDK三相Modbus校大电流"
+    },
+    {
+      "code": "3800EB",
+      "name": "多表位_TDK埃及单相三线",
+      "english_name": "多表位_TDK埃及单相三线"
+    },
+    {
+      "code": "3800EC",
+      "name": "多表位_TDK单相Modbus校表",
+      "english_name": "多表位_TDK单相Modbus校表"
+    },
+    {
+      "code": "3800ED",
+      "name": "多表位_TDK三相DLMS功率校表",
+      "english_name": "多表位_TDK三相DLMS功率校表"
+    },
+    {
+      "code": "3800F2",
+      "name": "多表位_外销DLMS单相频率修正",
+      "english_name": "多表位_外销DLMS单相频率修正"
+    },
+    {
+      "code": "3800F4",
+      "name": "多表位_外销430单相DLMS功率校表",
+      "english_name": "多表位_外销430单相DLMS功率校表"
+    },
+    {
+      "code": "3800F5",
+      "name": "多表位_外销47187巴西ABNT规约频率修正",
+      "english_name": "多表位_外销47187巴西ABNT规约频率修正"
+    },
+    {
+      "code": "3800F6",
+      "name": "多表位_外销三相546X校正电压电流",
+      "english_name": "多表位_外销三相546X校正电压电流"
+    },
+    {
+      "code": "3800F8",
+      "name": "多表位_外销430单相单线老校表",
+      "english_name": "多表位_外销430单相单线老校表"
+    },
+    {
+      "code": "3800FE",
+      "name": "多表位_外销430单相DLMS功率先偏置校表",
+      "english_name": "多表位_外销430单相DLMS功率先偏置校表"
+    },
+    {
+      "code": "3800FF",
+      "name": "多表位_外销4793单相功率校表",
+      "english_name": "Multi_ExportSale4793SinglePowerCalibration"
+    },
+    {
+      "code": "3800GF",
+      "name": "多表位_外销471X7巴西规约校表",
+      "english_name": "多表位_外销471X7巴西规约校表"
+    },
+    {
+      "code": "3800H0",
+      "name": "多表位_TDK波兰单相更改波特率2400",
+      "english_name": "多表位_TDK波兰单相更改波特率2400"
+    },
+    {
+      "code": "3800H4",
+      "name": "多表位_外销4793单相脉冲校表",
+      "english_name": "多表位_外销4793单相脉冲校表"
+    },
+    {
+      "code": "3800HD",
+      "name": "多表位_外销430单相单线新校表",
+      "english_name": "多表位_外销430单相单线新校表"
+    },
+    {
+      "code": "3800HF",
+      "name": "多表位_TDK两相三线统一校表",
+      "english_name": "多表位_TDK两相三线统一校表"
+    },
+    {
+      "code": "3800HG",
+      "name": "多表位_外销430单相单线功率校表",
+      "english_name": "多表位_外销430单相单线功率校表"
+    },
+    {
+      "code": "380110",
+      "name": "多表位_外销430单相脉冲校相位增益",
+      "english_name": "多表位_外销430单相脉冲校相位增益"
+    },
+    {
+      "code": "380111",
+      "name": "多表位_外销430单相脉冲校单相单线",
+      "english_name": "多表位_外销430单相脉冲校单相单线"
+    },
+    {
+      "code": "380112",
+      "name": "多表位_外销三相546X校正电压电流",
+      "english_name": "多表位_外销三相546X校正电压电流"
+    },
+    {
+      "code": "380118",
+      "name": "多表位_TDK三相频率修正",
+      "english_name": "多表位_TDK三相频率修正"
+    },
+    {
+      "code": "380119",
+      "name": "多表位_三相TDK三相老校零线",
+      "english_name": "多表位_三相TDK三相老校零线"
+    },
+    {
+      "code": "380120",
+      "name": "多表位_三相TDK三相校零线",
+      "english_name": "多表位_三相TDK三相校零线"
+    },
+    {
+      "code": "380121",
+      "name": "多表位_外销430单相三线老校法",
+      "english_name": "多表位_外销430单相三线老校法"
+    },
+    {
+      "code": "380122",
+      "name": "多表位_TDK三相功率校表",
+      "english_name": "多表位_TDK三相功率校表"
+    },
+    {
+      "code": "380126",
+      "name": "多表位_TDK单相Modbus频率修正",
+      "english_name": "多表位_TDK单相Modbus频率修正"
+    },
+    {
+      "code": "380127",
+      "name": "多表位_脉冲检验误差值",
+      "english_name": "多表位_脉冲检验误差值"
+    },
+    {
+      "code": "380128",
+      "name": "多表位_TDK三相Modbus校表",
+      "english_name": "多表位_TDK三相Modbus校表"
+    },
+    {
+      "code": "380129",
+      "name": "多表位_TDK三相ID写频率修正",
+      "english_name": "多表位_TDK三相ID写频率修正"
+    },
+    {
+      "code": "380131",
+      "name": "多表位_秒脉冲测试键盘表频率修正",
+      "english_name": "多表位_秒脉冲测试键盘表频率修正"
+    },
+    {
+      "code": "380132",
+      "name": "多表位_三相TDK三相新算法校零线",
+      "english_name": "多表位_三相TDK三相新算法校零线"
+    },
+    {
+      "code": "380133",
+      "name": "多表位_三相TDK三相零线新比对",
+      "english_name": "多表位_三相TDK三相零线新比对"
+    },
+    {
+      "code": "380135",
+      "name": "多表位_外销三相叙利亚功率测试",
+      "english_name": "多表位_外销三相叙利亚功率测试"
+    },
+    {
+      "code": "380137",
+      "name": "多表位_外销430单相第二路增益偏移",
+      "english_name": "多表位_外销430单相第二路增益偏移"
+    },
+    {
+      "code": "380138",
+      "name": "多表位_外销430单相修正电流",
+      "english_name": "多表位_外销430单相修正电流"
+    },
+    {
+      "code": "380140",
+      "name": "多表位_外销巴西三相功率校表",
+      "english_name": "多表位_外销巴西三相功率校表"
+    },
+    {
+      "code": "380142",
+      "name": "多表位_外销巴西两相三线功率校表",
+      "english_name": "多表位_外销巴西两相三线功率校表"
+    },
+    {
+      "code": "380143",
+      "name": "多表位_TDK三相Modbus频率修正",
+      "english_name": "多表位_TDK三相Modbus频率修正"
+    },
+    {
+      "code": "380145",
+      "name": "多表位_TDK单相ID执行频率修正",
+      "english_name": "多表位_TDK单相ID执行频率修正"
+    },
+    {
+      "code": "38HG01",
+      "name": "多表位_TDK单相DLMS双回路校表",
+      "english_name": "多表位_TDK单相DLMS双回路校表"
+    },
+    {
+      "code": "38HG02",
+      "name": "多表位_秒脉冲测试四三零TOU频率修正",
+      "english_name": "多表位_秒脉冲测试四三零TOU频率修正"
+    },
+    {
+      "code": "38HG03",
+      "name": "多表位_外销430温度修正",
+      "english_name": "多表位_外销430温度修正"
+    },
+    {
+      "code": "38HG04",
+      "name": "多表位_外销430E002写表号",
+      "english_name": "多表位_外销430E002写表号"
+    },
+    {
+      "code": "38HG05",
+      "name": "多表位_外销430E002表号清零",
+      "english_name": "多表位_外销430E002表号清零"
+    },
+    {
+      "code": "38HG06",
+      "name": "多表位_TDK三相功率校表老校法",
+      "english_name": "多表位_TDK三相功率校表老校法"
+    },
+    {
+      "code": "38HG24",
+      "name": "多表位_外销4793单相功率校表（新）",
+      "english_name": "多表位_外销4793单相功率校表（新）"
+    },
+    {
+      "code": "38HG25",
+      "name": "多表位_TDK三相DLMS功率校表(新)",
+      "english_name": "多表位_TDK三相DLMS功率校表(新)"
+    },
+    {
+      "code": "38HG27",
+      "name": "多表位_外销471X7三相功率校表",
+      "english_name": "多表位_外销471X7三相功率校表"
+    },
+    {
+      "code": "38HG28",
+      "name": "多表位_外销4793单相功率校表负补",
+      "english_name": "多表位_外销4793单相功率校表负补"
+    },
+    {
+      "code": "38HG30",
+      "name": "多表位_台体上电检测",
+      "english_name": "多表位_台体上电检测"
+    },
+    {
+      "code": "38HG31",
+      "name": "多表位_外销471X7两相三线巴西校表",
+      "english_name": "多表位_外销471X7两相三线巴西校表"
+    },
+    {
+      "code": "38HG41",
+      "name": "IEC62056_21标准频率修正",
+      "english_name": "IEC62056_21标准频率修正"
+    },
+    {
+      "code": "38HG42",
+      "name": "多表位_TDK6542单相A路功率校表",
+      "english_name": "多表位_TDK6542单相A路功率校表"
+    },
+    {
+      "code": "38HG43",
+      "name": "多表位_TDK6542单相B路功率校表",
+      "english_name": "多表位_TDK6542单相B路功率校表"
+    },
+    {
+      "code": "38HG44",
+      "name": "多表位_外销TDK6543三相功率校表",
+      "english_name": "多表位_外销TDK6543三相功率校表"
+    },
+    {
+      "code": "38HG46",
+      "name": "TDK6543_DLMS标准频率修正",
+      "english_name": "TDK6543_DLMS标准频率修正"
+    },
+    {
+      "code": "38HG47",
+      "name": "TDK6542_标准DLMS规约A路校正(AMI)",
+      "english_name": "TDK6542_标准DLMS规约A路校正(AMI)"
+    },
+    {
+      "code": "38HG48",
+      "name": "TDK6542_标准DLMS规约B路校正(AMI)",
+      "english_name": "TDK6542_标准DLMS规约B路校正(AMI)"
+    },
+    {
+      "code": "38HG49",
+      "name": "多表位_外销4793单相功率比对",
+      "english_name": "多表位_外销4793单相功率比对"
+    },
+    {
+      "code": "38HG50",
+      "name": "TDK6542_标准IEC62056_21规约A",
+      "english_name": "TDK6542_标准IEC62056_21规约A"
+    },
+    {
+      "code": "38HG51",
+      "name": "TDK6542_标准IEC62056_21规约B",
+      "english_name": "TDK6542_标准IEC62056_21规约B"
+    },
+    {
+      "code": "38HG52",
+      "name": "TDK6542_标准DLMS规约A路校正",
+      "english_name": "TDK6542_标准DLMS规约A路校正"
+    },
+    {
+      "code": "38HG53",
+      "name": "TDK6545/6543_标准DLMS规约校正",
+      "english_name": "TDK6545/6543_标准DLMS规约校正"
+    },
+    {
+      "code": "38HG54",
+      "name": "TDK6513_标准DLMS校正",
+      "english_name": "TDK6513_Stand_DLMS_CAL"
+    },
+    {
+      "code": "38HG55",
+      "name": "TDK6542_标准IEC62056_21规约合",
+      "english_name": "TDK6542_标准IEC62056_21规约合"
+    },
+    {
+      "code": "38HG56",
+      "name": "TDK6543_标准巴西规约校正(互感器采样)",
+      "english_name": "TDK6543_标准巴西规约校正(互感器采样)"
+    },
+    {
+      "code": "38HG57",
+      "name": "TDK6543_标准巴西规约脉冲校正",
+      "english_name": "TDK6543_标准巴西规约脉冲校正"
+    },
+    {
+      "code": "38HG59",
+      "name": "IEC62056_巴西规约标准频率修正",
+      "english_name": "IEC62056_巴西规约标准频率修正"
+    },
+    {
+      "code": "38HG60",
+      "name": "TDK6542_标准DLMS规约B路校正_CE",
+      "english_name": "TDK6542_标准DLMS规约B路校正_CE"
+    },
+    {
+      "code": "38HG61",
+      "name": "TDK6542_标准DLMS规约A路校正_CE",
+      "english_name": "TDK6542_标准DLMS规约A路校正_CE"
+    },
+    {
+      "code": "38HG62",
+      "name": "多表位_功率比对启动测试",
+      "english_name": "多表位_功率比对启动测试"
+    },
+    {
+      "code": "38HG65",
+      "name": "多表位_外销430单相修正相位3相台",
+      "english_name": "多表位_外销430单相修正相位3相台"
+    },
+    {
+      "code": "38HG66",
+      "name": "标准M90E36A_DLMS规约脉冲校表",
+      "english_name": "标准M90E36A_DLMS规约脉冲校表"
+    },
+    {
+      "code": "38HG67",
+      "name": "标准M90E36A_DLMS规约功率校表",
+      "english_name": "标准M90E36A_DLMS规约功率校表"
+    },
+    {
+      "code": "38HG68",
+      "name": "标准M90E36A_DLMS规约校零线",
+      "english_name": "标准M90E36A_DLMS规约校零线"
+    },
+    {
+      "code": "38HG69",
+      "name": "DLMS标准频率比对",
+      "english_name": "DLMS标准频率比对"
+    },
+    {
+      "code": "38HG70",
+      "name": "TDK6542_标准DLMS规约A路校正(暂用)",
+      "english_name": "TDK6542_标准DLMS规约A路校正(暂用)"
+    },
+    {
+      "code": "38HG71",
+      "name": "多表位_MSP-F6736和ATT7039A(ABNT)功率校表",
+      "english_name": "Multi_ExportSale6736&7039A(ABNT)AdjustBYPower"
+    },
+    {
+      "code": "38HG73",
+      "name": "多表位_外销471X7巴西规约校表(新ID)",
+      "english_name": "多表位_外销471X7巴西规约校表(新ID)"
+    },
+    {
+      "code": "38HG75",
+      "name": "单点校表_标准DLMS规约校正",
+      "english_name": "单点校表_标准DLMS规约校正"
+    },
+    {
+      "code": "38HG76",
+      "name": "Multi-epitopeMSP-F6736&ATT7039(ABNT)_Test",
+      "english_name": "Multi-epitopeMSP-F6736&ATT7039(ABNT)_Test"
+    },
+    {
+      "code": "38HG77",
+      "name": "ZON系列_标准DLMS规约脉冲校正",
+      "english_name": "ZON系列_标准DLMS规约脉冲校正"
+    },
+    {
+      "code": "38HG78",
+      "name": "TDK6542_标准DLMS规约A路_CE(Pulse)",
+      "english_name": "TDK6542_标准DLMS规约A路_CE(Pulse)"
+    },
+    {
+      "code": "38HG79",
+      "name": "TDK6542_标准DLMS规约B路_CE(Pulse)",
+      "english_name": "TDK6542_标准DLMS规约B路_CE(Pulse)"
+    },
+    {
+      "code": "38HG80",
+      "name": "Multi_ExportSale6736&7039A(ABNT)3Phase",
+      "english_name": "Multi_ExportSale6736&7039A(ABNT)3Phase"
+    },
+    {
+      "code": "38HG81",
+      "name": "TDK6513_标准DLMS校正",
+      "english_name": "TDK6513_标准DLMS校正"
+    },
+    {
+      "code": "38HG82",
+      "name": "Multi_ExportSale6736&7039A(ABNT)AdjustBYPower",
+      "english_name": "Multi_ExportSale6736&7039A(ABNT)AdjustBYPower"
+    },
+    {
+      "code": "38HG83",
+      "name": "单点校表_LL成本表ABNT规约校正",
+      "english_name": "单点校表_LL成本表ABNT规约校正"
+    },
+    {
+      "code": "38HG84",
+      "name": "onepoint_LLcostABNTcalibration(NewFCT)",
+      "english_name": "onepoint_LLcostABNTcalibration(NewFCT)"
+    },
+    {
+      "code": "38HG85",
+      "name": "6736&ATT7039(ABNT)(BC-AB)",
+      "english_name": "6736&ATT7039(ABNT)(BC-AB)"
+    },
+    {
+      "code": "38HG86",
+      "name": "6736&ATT7039(ABNT)(CalBC)",
+      "english_name": "6736&ATT7039(ABNT)(CalBC)"
+    },
+    {
+      "code": "38HG87",
+      "name": "标准_通用常数测试",
+      "english_name": "标准_通用常数测试"
+    },
+    {
+      "code": "38HG88",
+      "name": "单点校表_标准LL成本表ABNT规约校正",
+      "english_name": "单点校表_标准LL成本表ABNT规约校正"
+    },
+    {
+      "code": "38HG89",
+      "name": "计度器表_标准短接点计算",
+      "english_name": "计度器表_标准短接点计算"
+    },
+    {
+      "code": "38HG90",
+      "name": "单点校表_标准IEC规约校正",
+      "english_name": "单点校表_标准IEC规约校正"
+    },
+    {
+      "code": "38HG91",
+      "name": "功率比对误差值_DLMS规约",
+      "english_name": "功率比对误差值_DLMS规约"
+    },
+    {
+      "code": "38HG93",
+      "name": "单点校表_标准DLMS规约功率比对误差",
+      "english_name": "单点校表_标准DLMS规约功率比对误差"
+    },
+    {
+      "code": "38HG94",
+      "name": "主动校标软件",
+      "english_name": "Auto calibration software"
+    }
+  ]
+}

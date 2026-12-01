@@ -1,0 +1,1236 @@
+{
+  "menus": [
+    {
+      "path": "beranda",
+      "module": "home",
+      "group": null,
+      "label": "Beranda",
+      "sources": [
+        "daily.target",
+        "daily.attainment",
+        "daily.fpy"
+      ],
+      "gap": null,
+      "gap_code": null
+    },
+    {
+      "path": "planning",
+      "module": "planning",
+      "group": null,
+      "label": "Planning",
+      "sources": [
+        "wo.status",
+        "wo.days_to_due",
+        "mr.status"
+      ],
+      "gap": null,
+      "gap_code": null
+    },
+    {
+      "path": "work-order",
+      "module": "planning",
+      "group": "planning/work-orders",
+      "label": "Daftar WO",
+      "sources": [
+        "wo.status",
+        "wo.days_to_due"
+      ],
+      "gap": null,
+      "gap_code": null
+    },
+    {
+      "path": "planning/work-orders/create",
+      "module": "planning",
+      "group": "planning/work-orders",
+      "label": "Buat WO",
+      "sources": [
+        "wo.status",
+        "wo.days_to_due"
+      ],
+      "gap": null,
+      "gap_code": null
+    },
+    {
+      "path": "planning/work-orders/daily-mr",
+      "module": "planning",
+      "group": "planning/work-orders",
+      "label": "MR Harian",
+      "sources": [
+        "wo.status",
+        "mr.status"
+      ],
+      "gap": null,
+      "gap_code": null
+    },
+    {
+      "path": "work-order/technics",
+      "module": "planning",
+      "group": "planning/work-orders",
+      "label": "Rute per WO",
+      "sources": [
+        "wo.status"
+      ],
+      "gap": null,
+      "gap_code": null
+    },
+    {
+      "path": "planning/schedule/jobs",
+      "module": "planning",
+      "group": "planning/schedule",
+      "label": "Jadwal & job produksi",
+      "sources": [
+        "mr.status"
+      ],
+      "gap": null,
+      "gap_code": null
+    },
+    {
+      "path": "planning/work-orders/drafts",
+      "module": "planning",
+      "group": "planning/work-order-setup",
+      "label": "Draf WO",
+      "sources": [
+        "wo.status",
+        "wo.days_to_due",
+        "replacement.status"
+      ],
+      "gap": null,
+      "gap_code": null
+    },
+    {
+      "path": "planning/work-order-attributes",
+      "module": "planning",
+      "group": "planning/work-order-setup",
+      "label": "Konfigurasi Atribut WO",
+      "sources": [
+        "wo_attribute.field_count"
+      ],
+      "gap": "Cakupan katalog atribut WO belum terverifikasi untuk site ini.",
+      "gap_code": "WO_ATTRIBUTE_SITE_UNVERIFIED"
+    },
+    {
+      "path": "warehouse",
+      "module": "warehouse",
+      "group": null,
+      "label": "Warehouse",
+      "sources": [
+        "stock.available"
+      ],
+      "gap": null,
+      "gap_code": null
+    },
+    {
+      "path": "warehouse/raw-material/receipts",
+      "module": "warehouse",
+      "group": "warehouse/raw-material",
+      "label": "Incoming & IQC",
+      "sources": [],
+      "gap": "Incoming/IQC berasal dari demo_logistics.incoming_lots; sambungkan penerimaan resmi per site.",
+      "gap_code": "RAW_IQC_DEMO_ONLY"
+    },
+    {
+      "path": "warehouse/raw-material/stock",
+      "module": "warehouse",
+      "group": "warehouse/raw-material",
+      "label": "Stok & BOM",
+      "sources": [
+        "stock.available"
+      ],
+      "gap": null,
+      "gap_code": null
+    },
+    {
+      "path": "warehouse/raw-material/material-release",
+      "module": "warehouse",
+      "group": "warehouse/raw-material",
+      "label": "Material Release",
+      "sources": [
+        "mr.status"
+      ],
+      "gap": null,
+      "gap_code": null
+    },
+    {
+      "path": "warehouse/raw-material/replacements",
+      "module": "warehouse",
+      "group": "warehouse/raw-material",
+      "label": "Retur & Penggantian",
+      "sources": [],
+      "gap": "Penggantian material lini hanya skenario; perlukan transaksi penggantian lot dan WO.",
+      "gap_code": "RAW_REPLACEMENT_LEDGER_MISSING"
+    },
+    {
+      "path": "warehouse/raw-material/movements",
+      "module": "warehouse",
+      "group": "warehouse/raw-material",
+      "label": "Mutasi Stok",
+      "sources": [
+        "receipt.variance"
+      ],
+      "gap": null,
+      "gap_code": null
+    },
+    {
+      "path": "warehouse/raw-material/suppliers",
+      "module": "warehouse",
+      "group": "warehouse/raw-material",
+      "label": "Pemasok",
+      "sources": [],
+      "gap": "Belum ada register pemasok operasional berscope site; perlukan identitas dan status pemasok.",
+      "gap_code": "SUPPLIER_SITE_REGISTER_MISSING"
+    },
+    {
+      "path": "warehouse/finished-goods/products",
+      "module": "warehouse",
+      "group": "warehouse/finished-goods",
+      "label": "Produk dan serial",
+      "sources": [
+        "packing.link"
+      ],
+      "gap": null,
+      "gap_code": null
+    },
+    {
+      "path": "warehouse/finished-goods/packing-lists",
+      "module": "warehouse",
+      "group": "warehouse/finished-goods",
+      "label": "Packing list",
+      "sources": [],
+      "gap": "Packing/OQC di demo_logistics; perlukan persetujuan OQC dan packing list resmi per site.",
+      "gap_code": "PACKING_LIST_DEMO_ONLY"
+    },
+    {
+      "path": "warehouse/finished-goods/deliveries",
+      "module": "warehouse",
+      "group": "warehouse/finished-goods",
+      "label": "Pengiriman barang jadi",
+      "sources": [],
+      "gap": "Surat jalan dari demo_logistics; perlukan transaksi pengiriman dan bukti terima per site.",
+      "gap_code": "DELIVERY_PROOF_DEMO_ONLY"
+    },
+    {
+      "path": "warehouse/finished-goods/spklu",
+      "module": "warehouse",
+      "group": "warehouse/finished-goods",
+      "label": "Produk SPKLU",
+      "sources": [],
+      "gap": "Integrasi SPKLU belum tersedia; perlukan tanda terima resmi terkait produk/site.",
+      "gap_code": "SPKLU_RECEIPT_UNCONNECTED"
+    },
+    {
+      "path": "warehouse/finished-goods/jimatek",
+      "module": "warehouse",
+      "group": "warehouse/finished-goods",
+      "label": "Spesifikasi Jimatek",
+      "sources": [
+        "model.published"
+      ],
+      "gap": null,
+      "gap_code": null
+    },
+    {
+      "path": "warehouse/layout/raw-material",
+      "module": "warehouse",
+      "group": "warehouse/layout",
+      "label": "Denah Raw Material",
+      "sources": [],
+      "gap": "Tidak ada register layout/batas kapasitas resmi; hubungkan bin, kapasitas dan site.",
+      "gap_code": "RAW_BIN_CAPACITY_MISSING"
+    },
+    {
+      "path": "warehouse/layout/finished-goods",
+      "module": "warehouse",
+      "group": "warehouse/layout",
+      "label": "Denah Finished Goods",
+      "sources": [],
+      "gap": "Tidak ada register layout/batas kapasitas resmi; hubungkan bin, kapasitas dan site.",
+      "gap_code": "FG_BIN_CAPACITY_MISSING"
+    },
+    {
+      "path": "production",
+      "module": "production",
+      "group": null,
+      "label": "Production",
+      "sources": [
+        "receipt.variance",
+        "run.outcome",
+        "daily.target",
+        "daily.attainment",
+        "daily.fpy"
+      ],
+      "gap": null,
+      "gap_code": null
+    },
+    {
+      "path": "production/execution/barcode-sync",
+      "module": "production",
+      "group": "production/execution",
+      "label": "Terima Material (MR)",
+      "sources": [
+        "receipt.variance"
+      ],
+      "gap": null,
+      "gap_code": null
+    },
+    {
+      "path": "production/execution/start",
+      "module": "production",
+      "group": "production/execution",
+      "label": "Mulai Produksi",
+      "sources": [
+        "wo.status",
+        "receipt.variance"
+      ],
+      "gap": null,
+      "gap_code": null
+    },
+    {
+      "path": "work-order/baru",
+      "module": "production",
+      "group": "production/execution",
+      "label": "Verifikasi unit",
+      "sources": [
+        "unit.status"
+      ],
+      "gap": null,
+      "gap_code": null
+    },
+    {
+      "path": "production/execution/line-stock",
+      "module": "production",
+      "group": "production/material-line",
+      "label": "Stok lini produksi",
+      "sources": [],
+      "gap": "Saldo lini belum disajikan oleh register operasional; perlukan saldo lot per lini dan unit ukur.",
+      "gap_code": "LINE_LOT_BALANCE_MISSING"
+    },
+    {
+      "path": "production/material-line/loss",
+      "module": "production",
+      "group": "production/material-line",
+      "label": "Kehilangan & Penggantian",
+      "sources": [],
+      "gap": "Tidak ada transaksi loss pada halaman operasional; catat kehilangan material, unit, WO dan lini.",
+      "gap_code": "LINE_LOSS_LEDGER_MISSING"
+    },
+    {
+      "path": "production/stations/autoline",
+      "module": "production",
+      "group": "production/stations",
+      "label": "Alur Produksi & AutoLine",
+      "sources": [
+        "station.present"
+      ],
+      "gap": null,
+      "gap_code": null
+    },
+    {
+      "path": "production/stations/laser",
+      "module": "production",
+      "group": "production/stations",
+      "label": "Laser Validation",
+      "sources": [
+        "laser.outcome"
+      ],
+      "gap": null,
+      "gap_code": null
+    },
+    {
+      "path": "production/stations/test",
+      "module": "production",
+      "group": "production/stations",
+      "label": "Test Station",
+      "sources": [
+        "run.outcome"
+      ],
+      "gap": null,
+      "gap_code": null
+    },
+    {
+      "path": "production/stations/repair",
+      "module": "production",
+      "group": "production/stations",
+      "label": "Repair Station",
+      "sources": [
+        "repair.status"
+      ],
+      "gap": null,
+      "gap_code": null
+    },
+    {
+      "path": "quality",
+      "module": "quality",
+      "group": null,
+      "label": "Quality",
+      "sources": [
+        "defect.status",
+        "repair.status"
+      ],
+      "gap": null,
+      "gap_code": null
+    },
+    {
+      "path": "quality/inspection/pqc",
+      "module": "quality",
+      "group": "quality/inspection",
+      "label": "Proses (PQC)",
+      "sources": [
+        "defect.status"
+      ],
+      "gap": null,
+      "gap_code": null
+    },
+    {
+      "path": "quality/inspection/oqc",
+      "module": "quality",
+      "group": "quality/inspection",
+      "label": "Barang Jadi (OQC)",
+      "sources": [],
+      "gap": "Packing/OQC di demo_logistics; perlukan persetujuan OQC dan packing list resmi per site.",
+      "gap_code": "OQC_APPROVAL_DEMO_ONLY"
+    },
+    {
+      "path": "quality/inspection/ust-jimatek",
+      "module": "quality",
+      "group": "quality/inspection",
+      "label": "UST Jimatek",
+      "sources": [],
+      "gap": "Hasil UST belum tersambung ke halaman operasional; perlukan identitas uji dan unit.",
+      "gap_code": "UST_RESULT_UNCONNECTED"
+    },
+    {
+      "path": "quality/ng",
+      "module": "quality",
+      "group": "quality/repair",
+      "label": "Unit NG",
+      "sources": [
+        "defect.status"
+      ],
+      "gap": null,
+      "gap_code": null
+    },
+    {
+      "path": "quality/inspection/repair-review",
+      "module": "quality",
+      "group": "quality/repair",
+      "label": "Verifikasi perbaikan",
+      "sources": [
+        "repair.status"
+      ],
+      "gap": null,
+      "gap_code": null
+    },
+    {
+      "path": "trace",
+      "module": "quality",
+      "group": "quality/traceability",
+      "label": "Telusuri unit",
+      "sources": [
+        "unit.status"
+      ],
+      "gap": null,
+      "gap_code": null
+    },
+    {
+      "path": "quality/inspection/pims",
+      "module": "quality",
+      "group": "quality/traceability",
+      "label": "Hasil uji PIMS",
+      "sources": [],
+      "gap": "Arsip PIMS belum tersambung; perlukan status impor resmi dan pemilik site.",
+      "gap_code": "PIMS_ARCHIVE_UNCONNECTED"
+    },
+    {
+      "path": "quality/reports/fpy",
+      "module": "quality",
+      "group": "quality/reports",
+      "label": "FPY & Pass Rate",
+      "sources": [
+        "daily.target",
+        "daily.attainment",
+        "daily.fpy"
+      ],
+      "gap": null,
+      "gap_code": null
+    },
+    {
+      "path": "quality/reports/ppm",
+      "module": "quality",
+      "group": "quality/reports",
+      "label": "Laporan PPM",
+      "sources": [],
+      "gap": "Tidak ada agregat PPM operasional pada halaman; tentukan pembilang, penyebut dan periode resmi.",
+      "gap_code": "PPM_POPULATION_UNDEFINED"
+    },
+    {
+      "path": "engineering",
+      "module": "engineering",
+      "group": null,
+      "label": "Engineering",
+      "sources": [
+        "model.status",
+        "route.status"
+      ],
+      "gap": null,
+      "gap_code": null
+    },
+    {
+      "path": "product-model",
+      "module": "engineering",
+      "group": "engineering/routes",
+      "label": "Rute per model",
+      "sources": [
+        "route.status"
+      ],
+      "gap": null,
+      "gap_code": null
+    },
+    {
+      "path": "set-parameter/alur",
+      "module": "engineering",
+      "group": "engineering/routes",
+      "label": "Rute & kontrol",
+      "sources": [
+        "route.status"
+      ],
+      "gap": null,
+      "gap_code": null
+    },
+    {
+      "path": "engineering/work-orders/technics",
+      "module": "engineering",
+      "group": "engineering/work-orders",
+      "label": "Rute per WO",
+      "sources": [
+        "wo.status"
+      ],
+      "gap": null,
+      "gap_code": null
+    },
+    {
+      "path": "set-parameter/resep",
+      "module": "engineering",
+      "group": "engineering/parameters",
+      "label": "Resep & titik uji",
+      "sources": [
+        "recipe.revision"
+      ],
+      "gap": null,
+      "gap_code": null
+    },
+    {
+      "path": "set-parameter/station",
+      "module": "engineering",
+      "group": "engineering/parameters",
+      "label": "Station & bench",
+      "sources": [
+        "station.present"
+      ],
+      "gap": null,
+      "gap_code": null
+    },
+    {
+      "path": "engineering/parameters/release",
+      "module": "engineering",
+      "group": "engineering/parameters",
+      "label": "Rilis konfigurasi",
+      "sources": [
+        "route.status"
+      ],
+      "gap": null,
+      "gap_code": null
+    },
+    {
+      "path": "engineering/models/product-master",
+      "module": "engineering",
+      "group": "engineering/models",
+      "label": "Master Data Produk",
+      "sources": [
+        "model.status"
+      ],
+      "gap": null,
+      "gap_code": null
+    },
+    {
+      "path": "engineering/models/meter-types",
+      "module": "engineering",
+      "group": "engineering/models",
+      "label": "Model produk",
+      "sources": [
+        "model.status"
+      ],
+      "gap": null,
+      "gap_code": null
+    },
+    {
+      "path": "system/process",
+      "module": "engineering",
+      "group": "engineering/models",
+      "label": "Katalog proses",
+      "sources": [
+        "process.sequence"
+      ],
+      "gap": null,
+      "gap_code": null
+    },
+    {
+      "path": "system/function",
+      "module": "engineering",
+      "group": "engineering/models",
+      "label": "Katalog fungsi uji",
+      "sources": [
+        "function.revision"
+      ],
+      "gap": null,
+      "gap_code": null
+    },
+    {
+      "path": "reports",
+      "module": "reports",
+      "group": null,
+      "label": "Reports",
+      "sources": [
+        "account.changed"
+      ],
+      "gap": null,
+      "gap_code": null
+    },
+    {
+      "path": "reports/production/wo",
+      "module": "reports",
+      "group": "reports/production",
+      "label": "Target vs Realisasi",
+      "sources": [
+        "daily.target",
+        "daily.attainment",
+        "daily.fpy"
+      ],
+      "gap": null,
+      "gap_code": null
+    },
+    {
+      "path": "ringkasan",
+      "module": "reports",
+      "group": "reports/production",
+      "label": "Ringkasan",
+      "sources": [
+        "daily.target",
+        "daily.attainment",
+        "daily.fpy"
+      ],
+      "gap": null,
+      "gap_code": null
+    },
+    {
+      "path": "report/process",
+      "module": "reports",
+      "group": "reports/production",
+      "label": "Hasil per WO",
+      "sources": [
+        "run.outcome"
+      ],
+      "gap": null,
+      "gap_code": null
+    },
+    {
+      "path": "reports/activity/log",
+      "module": "reports",
+      "group": "reports/activity",
+      "label": "Log aktivitas",
+      "sources": [
+        "account.changed"
+      ],
+      "gap": null,
+      "gap_code": null
+    },
+    {
+      "path": "accounts",
+      "module": "accounts",
+      "group": null,
+      "label": "Manajemen Akun",
+      "sources": [
+        "role.permission"
+      ],
+      "gap": null,
+      "gap_code": null
+    },
+    {
+      "path": "accounts/web/manage",
+      "module": "accounts",
+      "group": "accounts/web",
+      "label": "Akun Web",
+      "sources": [
+        "account.changed"
+      ],
+      "gap": null,
+      "gap_code": null
+    },
+    {
+      "path": "accounts/desktop/operators",
+      "module": "accounts",
+      "group": "accounts/desktop",
+      "label": "Operator Desktop",
+      "sources": [],
+      "gap": "Tidak ada event penugasan akun khusus platform; tambahkan penanda platform dan audit site dari subsistem terkait.",
+      "gap_code": "DESKTOP_ASSIGNMENT_UNCONNECTED"
+    },
+    {
+      "path": "accounts/android/access",
+      "module": "accounts",
+      "group": "accounts/android",
+      "label": "Akses Android",
+      "sources": [],
+      "gap": "Tidak ada event penugasan akun khusus platform; tambahkan penanda platform dan audit site dari subsistem terkait.",
+      "gap_code": "ANDROID_ASSIGNMENT_UNCONNECTED"
+    },
+    {
+      "path": "accounts/permissions/roles",
+      "module": "accounts",
+      "group": "accounts/permissions",
+      "label": "Peran & Izin",
+      "sources": [
+        "role.permission"
+      ],
+      "gap": null,
+      "gap_code": null
+    },
+    {
+      "path": "product-model/technics",
+      "module": "engineering",
+      "group": "engineering/routes",
+      "label": "Detail revisi rute",
+      "sources": [
+        "route.status"
+      ],
+      "gap": null,
+      "gap_code": null
+    },
+    {
+      "path": "planning/work-orders/contoh",
+      "module": "planning",
+      "group": "planning/work-orders",
+      "label": "Contoh alur Planning",
+      "sources": [],
+      "gap": "Rute contoh simulator; gunakan transaksi Planning riil sebelum mengaktifkan.",
+      "gap_code": "PLANNING_SIMULATOR_ONLY"
+    }
+  ],
+  "sources": [
+    {
+      "id": "wo.status",
+      "kind": "status",
+      "unit": "status",
+      "operators": [
+        "eq"
+      ],
+      "values": [
+        "Draft",
+        "Released",
+        "InProduction",
+        "Completed",
+        "Closed",
+        "Cancelled"
+      ],
+      "origin": "planning.production_orders.status",
+      "permission": "replacement.read",
+      "recipients": [
+        "pic",
+        "assigned_role"
+      ]
+    },
+    {
+      "id": "wo.days_to_due",
+      "kind": "deadline",
+      "unit": "day",
+      "operators": [
+        "lt",
+        "lte",
+        "eq",
+        "gte",
+        "gt"
+      ],
+      "values": [],
+      "origin": "expected_date - Jakarta business date; Draft only",
+      "permission": "replacement.read",
+      "recipients": [
+        "pic",
+        "assigned_role"
+      ]
+    },
+    {
+      "id": "mr.status",
+      "kind": "status",
+      "unit": "status",
+      "operators": [
+        "eq"
+      ],
+      "values": [
+        "Requested",
+        "Approved",
+        "Issued",
+        "Received",
+        "Variance",
+        "Cancelled"
+      ],
+      "origin": "planning.material_requests + warehouse.material_issues + production.material_receipts",
+      "permission": "notification.material.read",
+      "recipients": [
+        "pic",
+        "assigned_role",
+        "owner",
+        "manager",
+        "delegate"
+      ]
+    },
+    {
+      "id": "stock.available",
+      "kind": "threshold",
+      "unit": "pcs",
+      "operators": [
+        "lt",
+        "lte",
+        "eq",
+        "gte",
+        "gt"
+      ],
+      "values": [],
+      "origin": "warehouse.stock_lots.on_hand - reserved, per mapped lot, materials.uom=pcs",
+      "permission": "notification.stock.read",
+      "recipients": [
+        "pic",
+        "assigned_role"
+      ]
+    },
+    {
+      "id": "receipt.variance",
+      "kind": "status",
+      "unit": "status",
+      "operators": [
+        "eq"
+      ],
+      "values": [
+        "Variance",
+        "Balanced"
+      ],
+      "origin": "production.material_receipts.has_variance for issued WO",
+      "permission": "notification.material.read",
+      "recipients": [
+        "pic",
+        "assigned_role",
+        "owner",
+        "manager",
+        "delegate"
+      ]
+    },
+    {
+      "id": "defect.status",
+      "kind": "status",
+      "unit": "status",
+      "operators": [
+        "eq"
+      ],
+      "values": [
+        "Open",
+        "Repairing",
+        "Verification",
+        "Closed"
+      ],
+      "origin": "quality.defects.status via production.units",
+      "permission": "notification.quality.read",
+      "recipients": [
+        "pic",
+        "assigned_role",
+        "owner",
+        "manager",
+        "delegate"
+      ]
+    },
+    {
+      "id": "repair.status",
+      "kind": "status",
+      "unit": "status",
+      "operators": [
+        "eq"
+      ],
+      "values": [
+        "Open",
+        "Repairing",
+        "Verification",
+        "Closed"
+      ],
+      "origin": "production.repair_actions -> quality.defects.status",
+      "permission": "notification.quality.read",
+      "recipients": [
+        "pic",
+        "assigned_role",
+        "owner",
+        "manager",
+        "delegate"
+      ]
+    },
+    {
+      "id": "run.outcome",
+      "kind": "status",
+      "unit": "status",
+      "operators": [
+        "eq"
+      ],
+      "values": [
+        "PASS",
+        "TEST_NG",
+        "FAULT_ERROR",
+        "ABORTED"
+      ],
+      "origin": "production.process_runs (finished only)",
+      "permission": "notification.production.read",
+      "recipients": [
+        "pic",
+        "assigned_role"
+      ]
+    },
+    {
+      "id": "laser.outcome",
+      "kind": "status",
+      "unit": "status",
+      "operators": [
+        "eq"
+      ],
+      "values": [
+        "PASS",
+        "TEST_NG",
+        "FAULT_ERROR",
+        "ABORTED"
+      ],
+      "origin": "finished runs with same laser process filter as register",
+      "permission": "notification.production.read",
+      "recipients": [
+        "pic",
+        "assigned_role"
+      ]
+    },
+    {
+      "id": "unit.status",
+      "kind": "status",
+      "unit": "status",
+      "operators": [
+        "eq"
+      ],
+      "values": [
+        "Created",
+        "InProcess",
+        "AwaitingRepair",
+        "Completed",
+        "Packed",
+        "Scrapped",
+        "Suspended"
+      ],
+      "origin": "production.units.status",
+      "permission": "replacement.read",
+      "recipients": [
+        "pic",
+        "assigned_role"
+      ]
+    },
+    {
+      "id": "model.status",
+      "kind": "status",
+      "unit": "status",
+      "operators": [
+        "eq"
+      ],
+      "values": [
+        "Draft",
+        "Released",
+        "Retired"
+      ],
+      "origin": "engineering.model_revisions with explicit site binding",
+      "permission": "notification.engineering.read",
+      "recipients": [
+        "pic",
+        "assigned_role"
+      ]
+    },
+    {
+      "id": "route.status",
+      "kind": "status",
+      "unit": "status",
+      "operators": [
+        "eq"
+      ],
+      "values": [
+        "Draft",
+        "Released",
+        "Retired"
+      ],
+      "origin": "engineering.route_versions via explicitly scoped model revision",
+      "permission": "notification.engineering.read",
+      "recipients": [
+        "pic",
+        "assigned_role"
+      ]
+    },
+    {
+      "id": "daily.target",
+      "kind": "threshold",
+      "unit": "meter",
+      "operators": [
+        "lt",
+        "lte",
+        "eq",
+        "gte",
+        "gt"
+      ],
+      "values": [],
+      "origin": "dashboard.sql targets: sum noncancelled MR.target_qty per WO, all shifts, Jakarta today",
+      "permission": "replacement.read",
+      "recipients": [
+        "pic",
+        "assigned_role"
+      ]
+    },
+    {
+      "id": "daily.attainment",
+      "kind": "threshold",
+      "unit": "percent",
+      "operators": [
+        "lt",
+        "lte",
+        "eq",
+        "gte",
+        "gt"
+      ],
+      "values": [],
+      "origin": "dashboard.sql finished / target per WO: Jakarta today, all shifts; require measured completions and target",
+      "permission": "replacement.read",
+      "recipients": [
+        "pic",
+        "assigned_role"
+      ]
+    },
+    {
+      "id": "daily.fpy",
+      "kind": "threshold",
+      "unit": "percent",
+      "operators": [
+        "lt",
+        "lte",
+        "eq",
+        "gte",
+        "gt"
+      ],
+      "values": [],
+      "origin": "dashboard.sql first finished Production PASS or TEST_NG per unit; Jakarta today, all shifts",
+      "permission": "notification.quality.read",
+      "recipients": [
+        "pic",
+        "assigned_role"
+      ]
+    },
+    {
+      "id": "account.changed",
+      "kind": "event",
+      "unit": "event",
+      "operators": [
+        "eq"
+      ],
+      "values": [
+        "changed"
+      ],
+      "origin": "portal.config_audit account entries only; never rule or inbox activity",
+      "permission": "access.audit",
+      "recipients": [
+        "pic",
+        "assigned_role",
+        "owner",
+        "manager",
+        "delegate"
+      ]
+    },
+    {
+      "id": "wo_attribute.field_count",
+      "kind": "threshold",
+      "unit": "field",
+      "operators": [
+        "lt",
+        "lte",
+        "eq",
+        "gte",
+        "gt"
+      ],
+      "values": [],
+      "origin": "planning.work_order_attribute_catalog.fields: array length for a verified, unexpired portal.wo_attribute_scope",
+      "permission": "notification.wo_attribute.read",
+      "recipients": [
+        "pic",
+        "assigned_role"
+      ]
+    },
+    {
+      "id": "recipe.revision",
+      "kind": "threshold",
+      "unit": "revision",
+      "operators": [
+        "lt",
+        "lte",
+        "eq",
+        "gte",
+        "gt"
+      ],
+      "values": [],
+      "origin": "engineering.recipe_versions referenced by an enabled step on a site-bound model",
+      "permission": "notification.engineering.read",
+      "recipients": [
+        "pic",
+        "assigned_role"
+      ]
+    },
+    {
+      "id": "function.revision",
+      "kind": "threshold",
+      "unit": "revision",
+      "operators": [
+        "lt",
+        "lte",
+        "eq",
+        "gte",
+        "gt"
+      ],
+      "values": [],
+      "origin": "released recipe revision used on a site-bound model",
+      "permission": "notification.engineering.read",
+      "recipients": [
+        "pic",
+        "assigned_role"
+      ]
+    },
+    {
+      "id": "process.sequence",
+      "kind": "threshold",
+      "unit": "position",
+      "operators": [
+        "lt",
+        "lte",
+        "eq",
+        "gte",
+        "gt"
+      ],
+      "values": [],
+      "origin": "engineering.process_definitions.sequence_default on a site-bound model",
+      "permission": "notification.engineering.read",
+      "recipients": [
+        "pic",
+        "assigned_role"
+      ]
+    },
+    {
+      "id": "replacement.status",
+      "kind": "status",
+      "unit": "status",
+      "operators": [
+        "eq"
+      ],
+      "values": [
+        "Pending",
+        "Approved",
+        "Rejected"
+      ],
+      "origin": "planning.meter_replacements, filtered again by portal.visible",
+      "permission": "replacement.read",
+      "recipients": [
+        "pic",
+        "assigned_role",
+        "owner",
+        "manager",
+        "delegate"
+      ]
+    },
+    {
+      "id": "role.permission",
+      "kind": "status",
+      "unit": "status",
+      "operators": [
+        "eq"
+      ],
+      "values": [
+        "Defined"
+      ],
+      "origin": "mes.role_permissions shown in roles register; only roles actually assigned within site",
+      "permission": "access.audit",
+      "recipients": [
+        "pic",
+        "assigned_role"
+      ]
+    },
+    {
+      "id": "station.present",
+      "kind": "status",
+      "unit": "status",
+      "operators": [
+        "eq"
+      ],
+      "values": [
+        "Active"
+      ],
+      "origin": "active mes.stations register via site_id",
+      "permission": "notification.engineering.read",
+      "recipients": [
+        "pic",
+        "assigned_role"
+      ]
+    },
+    {
+      "id": "packing.link",
+      "kind": "event",
+      "unit": "event",
+      "operators": [
+        "eq"
+      ],
+      "values": [
+        "packed"
+      ],
+      "origin": "warehouse.packing_links, current link for unit",
+      "permission": "notification.production.read",
+      "recipients": [
+        "pic",
+        "assigned_role"
+      ]
+    },
+    {
+      "id": "model.published",
+      "kind": "threshold",
+      "unit": "revision",
+      "operators": [
+        "lt",
+        "lte",
+        "eq",
+        "gte",
+        "gt"
+      ],
+      "values": [],
+      "origin": "published-models register: latest released revision per active model, explicitly bound to site",
+      "permission": "notification.engineering.read",
+      "recipients": [
+        "pic",
+        "assigned_role"
+      ]
+    }
+  ],
+  "recipients": [
+    "pic",
+    "owner",
+    "manager",
+    "delegate",
+    "assigned_role"
+  ],
+  "roles": [
+    "portal.viewer",
+    "portal.requester",
+    "portal.decider"
+  ],
+  "priorities": [
+    "low",
+    "normal",
+    "high",
+    "urgent"
+  ]
+}

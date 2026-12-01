@@ -1,0 +1,448 @@
+export const productionStationMessages: Readonly<Record<string, readonly [english: string, chinese: string]>> = {
+  "PostgreSQL · API 0065": ["PostgreSQL · API 0065", "PostgreSQL · API 0065"],
+  "Revisi terpin WO": ["WO pinned revision", "工单锁定版本"],
+  "Sesi layar lokal": ["Local screen session", "本地页面会话"],
+  "Fokus pindai": ["Focus scanner", "聚焦扫码"],
+  "Masukkan atau pindai barcode/serial unit terlebih dahulu.": [
+    "Enter or scan a unit barcode or serial first.",
+    "请先输入或扫描单件条码或序列号。",
+  ],
+  "Menampilkan kasus Quality/NG terbuka dan acuan revisi Engineering terpin (baca-saja). Pindai di Repair Station tidak membuat kasus otomatis, tidak menyatakan PASS, dan tidak memulai retest langsung.": [
+    "Shows open Quality/NG cases and read-only pinned Engineering revision references. Scanning at Repair Station does not auto-create a case, mark PASS, or start a retest directly.",
+    "显示未关闭的 Quality/NG 异常单及只读的工单锁定工程版本参考。在维修工位扫码不会自动建单、不会判定 PASS，也不会直接启动复测。",
+  ],
+  "Pindai barcode atau serial unit": ["Scan unit barcode or serial", "扫描单件条码或序列号"],
+  "Contoh: 000123 atau SN-000123": ["Example: 000123 or SN-000123", "示例：000123 或 SN-000123"],
+  "Periksa unit": ["Look up unit", "查询单件"],
+  "Nol depan dipertahankan apa adanya. Anda juga dapat memilih langsung kasus terbuka dari antrean Quality/NG di bawah.": [
+    "Leading zeros are preserved as-is. You can also pick an open case directly from the Quality/NG queue below.",
+    "前导零会按原样保留。您也可以直接从下方 Quality/NG 待处理队列中选择异常单。",
+  ],
+  "Bersihkan hasil": ["Clear result", "清除结果"],
+  "Pencarian aktif": ["Active lookup", "当前查询"],
+  "Hasil Pemeriksaan Repair Station": ["Repair Station Lookup Result", "维修工位查询结果"],
+  "Memeriksa identitas terbaru: {target}": ["Checking latest identifier: {target}", "正在查询最新标识：{target}"],
+  "Pemeriksaan gagal": ["Lookup failed", "查询失败"],
+  "Langkah lanjut": ["Next step", "下一步操作"],
+  "Pilih Satu Kasus Quality/NG Terbuka": ["Select One Open Quality/NG Case", "选择一个未关闭的 Quality/NG 异常单"],
+  "Unit ini memiliki beberapa kasus Quality/NG terbuka. Pilih satu kasus spesifik untuk melihat acuan langkah dan riwayat terkait.": [
+    "This unit has multiple open Quality/NG cases. Select one specific case to view its step reference and test history.",
+    "该单件存在多个未关闭的 Quality/NG 异常单。请先选择一个具体异常单，以查看对应的工序参考和测试历史。",
+  ],
+  "Pilih kasus": ["Select case", "选择异常单"],
+  "Identitas Unit & Kasus Quality": ["Unit Identity & Quality Case", "单件标识与质量异常单"],
+  "ID Site": ["Site ID", "厂区 ID"],
+  "Kasus Quality/NG terpilih": ["Selected Quality/NG case", "已选 Quality/NG 异常单"],
+  "ID Kasus": ["Case ID", "异常单 ID"],
+  "Kode temuan": ["Defect code", "缺陷代码"],
+  "ID Sesi Uji Gagal": ["Failed test run ID", "失败测试记录 ID"],
+  "Catatan temuan": ["Findings / notes", "异常说明"],
+  "Tidak ada catatan tambahan.": ["No additional notes.", "无附加说明。"],
+  "Belum ada kasus dipilih. Pilih satu kasus terbuka dari daftar di atas.": [
+    "No case selected yet. Choose one open case from the list above.",
+    "尚未选择异常单。请从上方列表中选择一个未关闭的异常单。",
+  ],
+  "Tidak ada kasus terbuka yang terpilih pada unit ini.": [
+    "No open case is selected for this unit.",
+    "该单件当前没有选中的未关闭异常单。",
+  ],
+  "Tautan alur lanjutan Quality": ["Quality workflow handoff links", "质量后续流程链接"],
+  "Buka Verifikasi Perbaikan Quality": ["Open Quality Repair Review", "打开质量维修复核"],
+  "Buka Daftar Unit NG": ["Open NG Unit List", "打开 NG 单件列表"],
+  "Telusuri riwayat unit": ["Trace unit history", "追溯单件历史"],
+  "Acuan Engineering Terpin (Baca-saja)": ["Pinned Engineering Reference (Read-only)", "锁定工程版本参考（只读）"],
+  "Model & Revisi Terpin": ["Pinned Model & Revision", "锁定型号与版本"],
+  "Rute & Revisi Terpin": ["Pinned Route & Revision", "锁定工艺路线与版本"],
+  "Langkah rute asal": ["Origin route step", "来源工艺工序"],
+  "Belum terpetakan": ["Not mapped", "尚未映射"],
+  "Aturan retest langkah": ["Step retest rule", "工序复测规则"],
+  "Diizinkan di rute (bukan keputusan Quality)": ["Allowed in route (not a Quality decision)", "路线允许（非质量决定）"],
+  "Tidak diizinkan pada langkah ini": ["Not allowed on this step", "此工序不允许复测"],
+  "Station uji gagal & Profil Operasi": ["Failed Test Station & Operation Profile", "失败测试工位与操作配置"],
+  "Memeriksa...": ["Checking...", "查询中..."],
+  "Prosedur perbaikan spesifik": ["Specific repair procedure", "具体维修作业指引"],
+  "Prosedur perbaikan spesifik belum dipetakan pada Engineering (tidak dikarang oleh station).": [
+    "No specific repair procedure is mapped in Engineering yet (never fabricated by the station).",
+    "工程数据尚未映射具体的维修作业指引（工位不会自动编造）。",
+  ],
+  "Acuan retest Engineering": ["Engineering retest reference", "工程复测参考"],
+  "Langkah acuan retest ID {stepId}. Acuan ini hanya referensi baca-saja dari Engineering, wajib melalui tinjauan Quality, dan bukan izin memulai uji langsung.": [
+    "Retest reference step ID {stepId}. This is a read-only Engineering reference, requires Quality review, and is not permission to start testing directly.",
+    "复测参考工序 ID {stepId}。此项仅为工程只读参考，必须经过质量审核，不代表允许直接开始测试。",
+  ],
+  "Belum ada acuan retest yang dapat diverifikasi pada revisi Engineering WO ini.": [
+    "No verifiable retest reference is available on this WO Engineering revision.",
+    "该工单锁定的工程版本中尚无可验证的复测参考。",
+  ],
+  "Riwayat Pengujian Unit": ["Unit Test History", "单件测试历史"],
+  "Siklus": ["Cycle", "循环"],
+  "ID Langkah": ["Step ID", "工序 ID"],
+  "Waktu selesai": ["Finished at", "完成时间"],
+  "ID Sesi Uji": ["Test Run ID", "测试记录 ID"],
+  "Belum ada riwayat pengujian unit yang tercatat untuk unit ini.": [
+    "No unit test runs are recorded for this unit yet.",
+    "该单件尚无已记录的测试历史。",
+  ],
+  "Antrean Kasus Quality/NG Terbuka": ["Open Quality/NG Case Queue", "未关闭 Quality/NG 异常队列"],
+  "Muat ulang antrean": ["Reload queue", "刷新队列"],
+  "Antrean gagal dimuat": ["Failed to load queue", "队列加载失败"],
+  "Tidak ada kasus Quality/NG terbuka pada site ini.": [
+    "There are no open Quality/NG cases at this site.",
+    "当前厂区没有未关闭的 Quality/NG 异常单。",
+  ],
+  "Periksa": ["Inspect", "查看"],
+  "Halaman {page} · {count} kasus terbuka ditampilkan": [
+    "Page {page} · {count} open cases shown",
+    "第 {page} 页 · 显示 {count} 条未关闭异常单",
+  ],
+  "Pilih penugasan job laser terlebih dahulu sebelum memindai serial.": [
+    "Select a laser job assignment first before scanning a serial.",
+    "请先选择激光任务指派，再扫描序列号。",
+  ],
+  "Masukkan atau pindai serial unit terlebih dahulu.": [
+    "Enter or scan a unit serial first.",
+    "请先输入或扫描单件序列号。",
+  ],
+  "Penugasan Job Laser Aktif": ["Active Laser Job Assignments", "当前激光任务指派"],
+  "Muat ulang job": ["Reload jobs", "刷新任务"],
+  "Menampilkan penugasan job laser eksplisit pada site aktif. Alokasi serial diambil langsung dari WO MES sehingga impor ulang daftar serial tidak diperlukan. Status ukir tidak diperiksa oleh halaman ini dan pemindaian tidak menjalankan mesin laser.": [
+    "Shows explicit laser job assignments at the active site. Serial allocations come directly from the MES work order, so re-importing serial lists is not required. Engraving status is not checked by this page, and scanning does not operate the laser machine.",
+    "显示当前厂区明确的激光任务指派。序列号分配直接来自 MES 工单，无需重新导入序列号列表。此页面不检查打标状态，扫码也不会运行激光设备。",
+  ],
+  "Daftar job gagal dimuat": ["Failed to load jobs", "任务列表加载失败"],
+  "Belum ada penugasan job laser eksplisit pada site ini. Daftar tidak dibuat dari riwayat laser.": [
+    "No explicit laser job assignments exist at this site yet. Jobs are never fabricated from laser history.",
+    "当前厂区尚无明确的激光任务指派。系统不会从激光历史记录编造任务列表。",
+  ],
+  "Kode Job": ["Job code", "任务编码"],
+  "Mesin / Station": ["Machine / Station", "设备 / 工位"],
+  "Profil Operasi": ["Operation profile", "操作配置"],
+  "Job aktif": ["Active job", "当前任务"],
+  "Pilih job": ["Select job", "选择任务"],
+  "Halaman {page} · {count} penugasan job ditampilkan": [
+    "Page {page} · {count} job assignments shown",
+    "第 {page} 页 · 显示 {count} 条任务指派",
+  ],
+  "Validasi Serial Laser Station": ["Laser Station Serial Validation", "激光工位序列号校验"],
+  "Pindai serial untuk job {jobCode}": ["Scan serial for job {jobCode}", "扫描任务 {jobCode} 的序列号"],
+  "Pindai serial unit": ["Scan unit serial", "扫描单件序列号"],
+  "Contoh: 000901 atau SN-000901": ["Example: 000901 or SN-000901", "示例：000901 或 SN-000901"],
+  "Pilih penugasan job terlebih dahulu": ["Select a job assignment first", "请先选择任务指派"],
+  "Nol depan dipertahankan apa adanya. Validasi memeriksa kesesuaian serial terhadap alokasi WO dan profil mesin Engineering.": [
+    "Leading zeros are preserved as-is. Validation checks the serial against WO allocation and Engineering machine profile.",
+    "前导零会按原样保留。校验将核对序列号与工单分配及工程设备配置是否一致。",
+  ],
+  "Pilih salah satu penugasan job pada tabel di atas untuk mengaktifkan pemindai.": [
+    "Select a job assignment from the table above to enable the scanner.",
+    "请先从上方表格中选择一条任务指派以启用扫码输入。",
+  ],
+  "Pemindai nonaktif karena belum ada penugasan job laser eksplisit.": [
+    "Scanner is disabled because no explicit laser job assignment is available.",
+    "由于尚无明确的激光任务指派，扫码输入已禁用。",
+  ],
+  "Bersihkan pindai": ["Clear scan", "清除扫码"],
+  "Serial diperiksa": ["Checking serial", "正在校验序列号"],
+  "Serial aktif": ["Active serial", "当前序列号"],
+  "Hasil Validasi Laser Station": ["Laser Station Validation Result", "激光工位校验结果"],
+  "Memeriksa serial terbaru: {serial}": ["Checking latest serial: {serial}", "正在校验最新序列号：{serial}"],
+  "Memuat konteks job laser: {jobCode}": ["Loading laser job context: {jobCode}", "正在加载激光任务上下文：{jobCode}"],
+  "Serial gagal diverifikasi": ["Failed to verify serial", "未能校验序列号"],
+  "Hasil aktif dikosongkan sampai pemindaian baru berhasil diverifikasi.": [
+    "Active result is cleared until a new scan is successfully verified.",
+    "在新的扫码验证成功之前，当前结果已清空。",
+  ],
+  "Pemindaian berulang (ke-{count}) — tidak menggandakan pencatatan": [
+    "Repeated scan (#{count}) — no duplicate record created",
+    "重复扫码（第 {count} 次）— 不会产生重复记录",
+  ],
+  "Validasi gagal": ["Validation failed", "校验失败"],
+  "Konteks Job & Unit Terverifikasi": ["Job Context & Verified Unit", "任务上下文与已校验单件"],
+  "Profil Mesin Job": ["Job machine profile", "任务设备配置"],
+  "Unit hasil pindai": ["Scanned unit", "扫码单件"],
+  "Status ukir / mesin": ["Engraving / machine status", "打标 / 设备状态"],
+  "Status ukir tidak diperiksa; pemindaian ini tidak menjalankan mesin": [
+    "Engraving status is not checked; this scan does not operate the machine",
+    "未检查打标状态；此扫描不会运行设备",
+  ],
+  "Tidak ada unit terverifikasi untuk serial ini pada job aktif. Data unit dari WO lain tidak ditampilkan.": [
+    "No verified unit matched this serial for the active job. Units from other work orders are not shown.",
+    "当前任务中未找到与此序列号匹配的单件。系统不会显示其他工单的单件数据。",
+  ],
+  "Pindai serial unit untuk memverifikasi kecocokan alokasi WO.": [
+    "Scan a unit serial to verify WO allocation match.",
+    "请扫描单件序列号以核对工单分配是否匹配。",
+  ],
+  "Langkah laser rute": ["Route laser step", "工艺路线激光工序"],
+  "Station acuan langkah": ["Step reference station", "工序参考工位"],
+  "Profil acuan langkah": ["Step reference profile", "工序参考配置"],
+  "Tidak ada": ["None", "无"],
+  "Riwayat Validasi Sesi (Terpisah dari Hasil Aktif)": [
+    "Session Validation History (Separate from Active Result)",
+    "本次会话校验历史（与当前结果分离）",
+  ],
+  "Riwayat sementara per serial yang sebelumnya sudah mendapat respons server pada job ini — terpisah dari hasil aktif di atas. Pemindaian ulang serial yang sama memperbarui hitungan tanpa menggandakan baris dan tidak menjalankan mesin.": [
+    "Temporary history per serial that previously received a server response on this job — separate from the active result above. Re-scanning the same serial updates the count without adding duplicate rows and does not operate the machine.",
+    "当前任务下先前已收到服务端响应的按序列号临时历史记录——与上方当前结果分离。重复扫描同一序列号仅更新次数，不新增重复行，也不会运行设备。",
+  ],
+  "Kode alasan": ["Reason code", "原因代码"],
+  "Jumlah pindai": ["Scan count", "扫码次数"],
+  "Waktu terakhir": ["Last checked", "最后校验时间"],
+  "Menunggu pindai serial": ["Awaiting serial scan", "等待扫描序列号"],
+  "Job siap menerima pemindaian serial": ["Job ready for serial scan", "任务已就绪，可扫描序列号"],
+  "Penugasan mesin, WO, dan konfigurasi Engineering telah terbaca. Alokasi serial berasal dari WO MES sehingga impor ulang daftar serial tidak diperlukan.": [
+    "Machine assignment, work order, and Engineering configuration are loaded. Serial allocations come from the MES work order so re-importing serial lists is not required.",
+    "设备指派、工单与工程配置已读取。序列号分配来自 MES 工单，无需重新导入序列号列表。",
+  ],
+  "Pindai atau masukkan serial unit yang termasuk dalam alokasi WO ini.": [
+    "Scan or enter a unit serial allocated to this work order.",
+    "请扫描或输入已分配到此工单的单件序列号。",
+  ],
+  "Serial cocok": ["Serial matched", "序列号匹配"],
+  "Serial cocok dengan alokasi WO dan konfigurasi Engineering": [
+    "Serial matches WO allocation and Engineering configuration",
+    "序列号与工单分配及工程配置一致",
+  ],
+  "Status ini hanya memastikan kecocokan alokasi serial dan konfigurasi job. Status ukir tidak diperiksa dan pemindaian tidak menjalankan mesin laser.": [
+    "This status only confirms serial allocation and job configuration alignment. Engraving status is not checked and scanning does not operate the laser machine.",
+    "此状态仅确认序列号分配与任务配置匹配。系统不检查打标状态，扫码也不会运行激光设备。",
+  ],
+  "Lanjutkan validasi serial berikutnya atau ikuti prosedur fisik mesin sesuai arahan leader.": [
+    "Continue validating the next serial or follow physical machine procedures per your line leader.",
+    "请继续校验下一个序列号，或按产线组长指示执行现场设备作业。",
+  ],
+  "Tertahan · Serial tidak cocok": ["Held · Serial mismatch", "暂扣 · 序列号不匹配"],
+  "Serial tidak termasuk alokasi WO untuk job ini": [
+    "Serial is not allocated to this job's work order",
+    "序列号不属于此任务的工单分配范围",
+  ],
+  "Serial yang dipindai tidak terdaftar pada alokasi WO terpilih. Data unit dari WO atau job lain tidak ditampilkan.": [
+    "The scanned serial is not part of the selected work order allocation. Unit data from other work orders or jobs is not disclosed.",
+    "扫描的序列号未在所选工单分配列表中。系统不会显示其他工单或任务的数据。",
+  ],
+  "Periksa ulang label serial atau pilih job penugasan yang sesuai sebelum memindai ulang.": [
+    "Recheck the serial label or select the matching job assignment before scanning again.",
+    "请重新核对序列号标签，或选择正确的任务指派后再重新扫描。",
+  ],
+  "Tertahan · Ikatan serial": ["Held · Serial binding", "暂扣 · 序列号绑定未验证"],
+  "Ikatan serial dan barcode unit belum terverifikasi": [
+    "Unit serial-to-barcode binding is not verified",
+    "单件条码与序列号绑定关系尚未验证",
+  ],
+  "Identitas unit pada alokasi WO belum memiliki ikatan barcode-serial yang sah untuk diproses.": [
+    "The unit identity in the work order allocation lacks a verified barcode-serial binding.",
+    "工单分配中的单件标识缺少有效的条码-序列号绑定关系。",
+  ],
+  "Periksa identitas unit pada halaman Penelusuran Unit atau konfirmasi ke Leader Produksi.": [
+    "Check the unit identity in Unit Trace or confirm with the Production Leader.",
+    "请在单件追溯页面核查单件标识，或联系生产组长确认。",
+  ],
+  "Tertahan · Status unit": ["Held · Unit state", "暂扣 · 单件状态受限"],
+  "Status unit saat ini tidak mengizinkan proses di station ini": [
+    "Current unit state does not allow processing at this station",
+    "当前单件状态不允许在此工位执行",
+  ],
+  "Unit berada pada status yang tertahan, selesai, atau di luar kondisi yang diizinkan untuk langkah ini.": [
+    "The unit is held, completed, or outside the allowed state for this step.",
+    "单件处于暂扣、已完成或不符合本工序允许条件的状态。",
+  ],
+  "Buka Penelusuran Unit atau alur Quality terkait untuk memastikan status unit terbaru.": [
+    "Open Unit Trace or the relevant Quality workflow to verify the unit's current status.",
+    "请打开单件追溯或相关质量流程，确认单件最新状态。",
+  ],
+  "Tertahan · WO belum aktif": ["Held · WO inactive", "暂扣 · 工单未激活"],
+  "Status WO belum aktif untuk pelaksanaan station": [
+    "Work order is not active for station execution",
+    "工单尚未激活，不可在工位执行",
+  ],
+  "WO berada dalam status Draf, Ditutup, atau Dibatalkan sehingga tidak boleh diproses pada station operasional.": [
+    "The work order is Draft, Closed, or Cancelled and cannot be processed at an operational station.",
+    "工单处于草稿、已关闭或已取消状态，不可在作业工位处理。",
+  ],
+  "Konfirmasi status rilis WO dengan Planning sebelum melanjutkan pekerjaan.": [
+    "Confirm the work order release status with Planning before continuing.",
+    "继续作业前，请与计划部门确认工单发布状态。",
+  ],
+  "Tertahan · Mesin job": ["Held · Job machine", "暂扣 · 任务设备未验证"],
+  "Penugasan mesin atau station laser belum terverifikasi": [
+    "Laser machine or station assignment is not verified",
+    "激光任务设备或工位指派未验证",
+  ],
+  "Job laser belum terikat ke station mesin aktif yang sah pada site ini.": [
+    "The laser job is not bound to an active valid machine station at this site.",
+    "该激光任务尚未绑定到当前厂区有效的在用设备工位。",
+  ],
+  "Minta Leader Produksi atau Engineering melengkapi penugasan station aktif pada job.": [
+    "Ask the Production Leader or Engineering to assign an active station to this job.",
+    "请联系生产组长或工程部门为该任务完善有效工位指派。",
+  ],
+  "Tertahan · Cakupan Laser": ["Held · Laser scope", "暂扣 · 激光范围未验证"],
+  "Pemetaan Laser belum terverifikasi untuk revisi, langkah, station, dan profil ini": [
+    "Laser mapping is not verified for this revision, step, station, and profile",
+    "此版本、工序、工位与配置的激光映射尚未验证",
+  ],
+  "Pasangan langkah dan profil yang sah untuk proses lain tidak membuktikan penugasan fungsi Laser. Data unit tidak ditampilkan sampai pengesahan khusus Laser dari Engineering tersedia.": [
+    "A step and profile pair valid for another process does not prove Laser function authorization. Unit data is not shown until explicit Laser approval from Engineering is available.",
+    "适用于其他工序的工序与配置组合不能证明具备激光作业授权。在工程部门提供明确的激光专项授权前，不显示单件数据。",
+  ],
+  "Minta Engineering memeriksa penugasan dan mengesahkan pemetaan fungsi Laser pada revisi WO ini.": [
+    "Ask Engineering to review the assignment and approve the Laser function mapping on this WO revision.",
+    "请联系工程部门核查任务指派，并确认此工单版本的激光功能映射。",
+  ],
+  "Tertahan · Profil tidak cocok": ["Held · Profile mismatch", "暂扣 · 设备配置不匹配"],
+  "Profil operasi mesin pada job tidak cocok dengan rute WO": [
+    "Job machine operation profile does not match the WO route",
+    "任务设备操作配置与工单工艺路线不一致",
+  ],
+  "Revisi profil operasi mesin yang ditugaskan berbeda dari acuan langkah rute Engineering yang terpin pada WO.": [
+    "The assigned machine operation profile revision differs from the Engineering route step pinned to the work order.",
+    "指派的设备操作配置版本与工单锁定的工程工艺工序参考不一致。",
+  ],
+  "Hentikan validasi untuk job ini dan konfirmasi keselarasan profil ke Engineering.": [
+    "Stop validating this job and confirm profile alignment with Engineering.",
+    "请停止该任务校验，并联系工程部门核对配置一致性。",
+  ],
+  "Tertahan · Langkah rute": ["Held · Route step", "暂扣 · 工艺工序未验证"],
+  "Langkah rute Engineering untuk WO belum dapat diverifikasi": [
+    "Engineering route step for this WO could not be verified",
+    "无法验证该工单的工程工艺工序",
+  ],
+  "Revisi rute yang terpin pada WO tidak memiliki pemetaan langkah yang sah untuk station ini.": [
+    "The route revision pinned to this work order lacks a valid step mapping for this station.",
+    "工单锁定的工艺路线版本缺少适用于此工位的有效工序映射。",
+  ],
+  "Buka Rute per WO dan minta Engineering memverifikasi pemetaan langkah sebelum melanjutkan.": [
+    "Open Route per WO and ask Engineering to verify the step mapping before continuing.",
+    "请打开“工单工艺路线”，联系工程部门确认工序映射后再继续。",
+  ],
+  "Tertahan · Function Plan": ["Held · Function Plan", "暂扣 · 缺少功能方案"],
+  "Function Plan pada langkah rute belum tersedia": [
+    "Function Plan is not mapped on the route step",
+    "工艺工序尚未配置功能方案",
+  ],
+  "Langkah rute yang terpin pada WO belum memiliki acuan Function Plan aktif yang terkonfirmasi.": [
+    "The pinned route step on this work order has no confirmed active Function Plan reference.",
+    "工单锁定的工艺工序尚无已确认的有效功能方案参考。",
+  ],
+  "Hubungi Engineering untuk memastikan Function Plan aktif dipetakan pada revisi rute terkait.": [
+    "Contact Engineering to confirm an active Function Plan is mapped on this route revision.",
+    "请联系工程部门确认该工艺路线版本已映射有效的功能方案。",
+  ],
+  "Tertahan · Tanpa kasus terbuka": ["Held · No open case", "暂扣 · 无未关闭异常单"],
+  "Tidak ada kasus Quality/NG terbuka untuk unit ini": [
+    "There is no open Quality/NG case for this unit",
+    "该单件没有未关闭的 Quality/NG 异常单",
+  ],
+  "Repair Station hanya menangani unit dengan kasus Quality/NG aktif dan tidak membuat kasus perbaikan secara otomatis.": [
+    "Repair Station only handles units with an active Quality/NG case and never auto-creates a repair case.",
+    "维修工位仅处理存在有效 Quality/NG 异常单的单件，不会自动创建维修单。",
+  ],
+  "Jika ditemukan cacat, rujuk unit ke Quality/PQC atau buka daftar Unit NG.": [
+    "If a defect is found, route the unit to Quality/PQC or open the NG Unit list.",
+    "如发现缺陷，请将单件交由 Quality/PQC 处理或打开 NG 单件列表。",
+  ],
+  "Pilih satu kasus": ["Select one case", "选择一个异常单"],
+  "Unit memiliki lebih dari satu kasus Quality/NG terbuka": [
+    "Unit has more than one open Quality/NG case",
+    "单件存在多个未关闭的 Quality/NG 异常单",
+  ],
+  "Pilih kasus spesifik terlebih dahulu agar acuan langkah rute, riwayat uji, dan rujukan retest ditampilkan secara tepat.": [
+    "Select a specific case first so the route step, test history, and retest reference are displayed accurately.",
+    "请先选择具体异常单，以准确显示对应的工艺工序、测试历史与复测参考。",
+  ],
+  "Klik salah satu kasus pada daftar pilihan kasus di bawah.": [
+    "Click one case from the case selector list below.",
+    "请在下方异常单列表中点击选择一个异常单。",
+  ],
+  "Tertahan · Uji gagal asal": ["Held · Failed run unverified", "暂扣 · 原始失败测试未验证"],
+  "Riwayat uji gagal asal pada kasus belum dapat diverifikasi": [
+    "Origin failed test run for this case could not be verified",
+    "无法验证该异常单对应的原始失败测试记录",
+  ],
+  "Kasus terbuka belum terhubung ke riwayat pengujian gagal yang sah pada rute WO terpin.": [
+    "The open case is not linked to a verified failed test run on the pinned WO route.",
+    "该未关闭异常单尚未关联到工单锁定路线上有效的失败测试记录。",
+  ],
+  "Periksa riwayat uji di Penelusuran Unit dan konfirmasi ke Quality sebelum perbaikan.": [
+    "Check test history in Unit Trace and confirm with Quality before starting repair.",
+    "请在单件追溯中核对测试历史，并在维修前与质量部门确认。",
+  ],
+  "Tertahan · Pemetaan Engineering": ["Held · Engineering mapping", "暂扣 · 缺少工程映射"],
+  "Pemetaan perbaikan atau retest Engineering belum lengkap": [
+    "Engineering repair or retest mapping is incomplete",
+    "工程维修或复测映射不完整",
+  ],
+  "Langkah asal, resep, atau aturan retest pada revisi rute WO belum lengkap sehingga station tidak dapat mengarang langkah perbaikan.": [
+    "Origin step, recipe, or retest rule on the WO route revision is incomplete; the station cannot fabricate a repair step.",
+    "工单工艺路线版本上的来源工序、测试方案或复测规则不完整，工位无法自动编造维修步骤。",
+  ],
+  "Laporkan ke pemilik proses Engineering untuk melengkapi pemetaan perbaikan dan retest.": [
+    "Report to the Engineering process owner to complete the repair and retest mapping.",
+    "请反馈给工程流程负责人补全维修与复测映射。",
+  ],
+  "Perlu tinjauan Quality": ["Quality review required", "需质量审核"],
+  "Acuan perbaikan & retest tersedia · wajib melalui tinjauan Quality": [
+    "Repair & retest reference ready · Quality review required",
+    "维修与复测参考已就绪 · 必须经质量审核",
+  ],
+  "Tampilan ini adalah acuan baca-saja dari revisi Engineering terpin. Pindai di Repair Station tidak menyatakan PASS dan tidak memulai pengujian ulang secara langsung.": [
+    "This view is a read-only reference from the pinned Engineering revision. Scanning at Repair Station does not mark PASS and does not start retesting directly.",
+    "此视图仅为锁定工程版本的只读参考。在维修工位扫码不会判定 PASS，也不会直接启动复测。",
+  ],
+  "Selesaikan pemeriksaan fisik sesuai acuan lalu lanjutkan ke halaman Verifikasi Perbaikan Quality.": [
+    "Complete physical inspection per reference, then continue to the Quality Repair Review page.",
+    "请按参考完成现场检查，随后前往“质量维修复核”页面继续流程。",
+  ],
+  "Status station memerlukan pemeriksaan lanjut": [
+    "Station status requires further review",
+    "工位状态需要进一步核查",
+  ],
+  "Layanan mengembalikan kode alasan yang belum dipetakan pada tampilan ini. Jangan lanjutkan proses tanpa konfirmasi.": [
+    "The service returned an unmapped reason code. Do not proceed without confirmation.",
+    "服务返回了此页面未映射的原因代码。未经确认请勿继续作业。",
+  ],
+  "Catat kode alasan lalu konfirmasi dengan Quality atau Engineering.": [
+    "Record the reason code and confirm with Quality or Engineering.",
+    "请记录原因代码并与质量或工程部门确认。",
+  ],
+  "Permintaan pencarian tidak valid": ["Invalid lookup query", "查询请求无效"],
+  "Periksa kembali barcode, serial, atau ID kasus yang dimasukkan. Nol depan dipertahankan apa adanya.": [
+    "Check the entered barcode, serial, or case ID. Leading zeros are preserved as-is.",
+    "请重新核对输入的条码、序列号或异常单 ID。前导零会按原样保留。",
+  ],
+  "Akses station belum tersedia": ["Station access unavailable", "无工位访问权限"],
+  "Akun aktif belum memiliki izin baca station untuk site ini. Hubungi administrator akses MES.": [
+    "The active account lacks station read permission for this site. Contact the MES access administrator.",
+    "当前账号缺少此厂区的工位读取权限。请联系 MES 权限管理员。",
+  ],
+  "Data tidak ditemukan pada site aktif": ["Record not found at active site", "当前厂区未找到记录"],
+  "Unit, kasus, atau job tidak ditemukan di site aktif, atau kombinasi kasus dan hasil pindai tidak cocok. Tidak ada kasus atau hasil yang dibuat otomatis.": [
+    "The unit, case, or job was not found at the active site, or the case and scanned identifier do not match. No case or result was auto-created.",
+    "当前厂区未找到该单件、异常单或任务，或异常单与扫码标识不匹配。系统未自动创建任何异常单或结果。",
+  ],
+  "Identitas pindai merujuk lebih dari satu unit": [
+    "Scanned identifier matches multiple units",
+    "扫码标识匹配到多个单件",
+  ],
+  "Gunakan barcode atau nomor serial yang spesifik, atau pilih langsung kasus terbuka dari antrean Quality/NG.": [
+    "Use a more specific barcode or serial number, or choose the open case directly from the Quality/NG queue.",
+    "请使用更精确的条码或序列号，或直接从 Quality/NG 队列中选择未关闭异常单。",
+  ],
+  "Layanan baca station sementara tidak tersedia": [
+    "Station read service temporarily unavailable",
+    "工位读取服务暂时不可用",
+  ],
+  "Server tidak dapat membaca data station saat ini. Tidak ada perubahan yang disimpan.": [
+    "The server cannot read station data right now. No changes were saved.",
+    "服务器当前无法读取工位数据，未保存任何更改。",
+  ],
+  "Koneksi ke layanan station terputus": ["Connection to station service lost", "与工位服务的连接已断开"],
+  "Periksa sambungan jaringan lokal lalu coba muat ulang.": [
+    "Check your local network connection and try reloading.",
+    "请检查本地网络连接后重试。",
+  ],
+  "Layanan station mengembalikan gangguan": ["Station service returned an error", "工位服务返回错误"],
+  "Permintaan baca station belum dapat diselesaikan saat ini.": [
+    "The station read request could not be completed right now.",
+    "当前无法完成工位读取请求。",
+  ],
+};

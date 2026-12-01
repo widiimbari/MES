@@ -1,0 +1,21 @@
+# 0061 — identitas pesan dan kesiapan sumber
+
+Basis endpoint dan kontrak 0058/0060 tetap. `GET /inbox` mengembalikan baris dan hitungan *pesan pribadi*, bukan jumlah aturan yang cocok. `item.id` adalah ID pesan stabil untuk `/inbox/{id}` dan `/inbox/{id}/read`; gunakan `item.menu`, `source`, `object_key`, `value` saat kirim untuk teks/tautan, bukan konfigurasi aturan terkini. `rule_id` pada item adalah aturan penghasil pesan pertama. `matched_rule_ids` memuat aturan yang ikut berkontribusi untuk penerima itu. Riwayat pengelola (`/notification-rules/history`) tetap satu baris per kejadian aturan, dengan `id` kejadian dan `message_ids[]` ID pesan yang digunakan; ID itu sendiri tidak memberi izin membuka inbox orang lain. `NO_ELIGIBLE_RECIPIENT` memiliki daftar kosong. Pesan tugas 0057 tetap mengikuti kontrak 0057.
+
+`/notification-rules/catalog`: tiap `sources[]` mempunyai `ready` (kompatibel), `readiness` = `not_connected` atau `connected`, dan `readiness_code` (kunci alasan; null bila terhubung). `connected` berarti relasi server yang diperlukan tersedia di site; bukan janji ada observasi, data cocok, atau penerima. `/preview` juga mengembalikan `match_status`: `not_connected`, `no_visible_match`, atau `matched`. `no_visible_match` berarti tidak ada sampel **yang boleh dilihat pengelola** yang memenuhi kondisi. Ini tidak membocorkan apakah ada objek yang tidak berhak ia baca. Aktivasi sumber `not_connected` ditolak 422 `SOURCE_SCOPE_REQUIRED`; draf masih boleh disimpan. Alasan menu `gap_code` dari 0060 tetap berlaku. `station.present` mengamati pendaftaran station aktif, bukan status PLC. `daily.target` mengamati target, bukan FPY. FE menerjemahkan status/kode saat render.
+
+Kode kesiapan sumber: `VERIFIED_LOT_REQUIRED`, `WO_ATTRIBUTE_SITE_UNVERIFIED`, `MODEL_SCOPE_REQUIRED`, `SCOPED_ROUTE_REQUIRED`, `SCOPED_RECIPE_STEP_REQUIRED`, `SCOPED_PROCESS_STEP_REQUIRED`, `SITE_STATION_REQUIRED`, `WO_SCOPE_REQUIRED`, `SCOPED_LASER_STEP_REQUIRED`, `SITE_ACCOUNT_REQUIRED`, `SOURCE_NOT_CONNECTED`. Tanpa pilihan sumber (`source:null`) `match_status:not_connected` tidak mengubah status draf. Pesan `gap_code` per menu tetap tersedia untuk tampilan 0060.
+
+Contoh singkat: `GET .../catalog` → sumber `function.revision` dapat mengembalikan `{"ready":false,"readiness":"not_connected","readiness_code":"SCOPED_RECIPE_STEP_REQUIRED"}`. Setelah resep draf terikat ke langkah aktif pada rute model di site, sumber terhubung. Permintaan `POST .../preview` untuk Function Plan rilis dapat sah menghasilkan `{"matches":[],"match_status":"no_visible_match","readiness_code":null}`. Pada `/history` dua ID kejadian aturan dapat menunjuk `message_ids` yang sama. Pada `/inbox`, satu baris dengan `matched_rule_ids` berisi kedua ID aturan; hanya satu hitungan belum dibaca. Data jumlah/status/tujuan pada item memakai aturan pertama saat terkirim.
+
+Migrasi menyimpan tujuan awal per pengguna dan versi konfigurasi yang berlaku pada tiap kejadian. Relasi deduplikasi baru mengikuti episode **yang masih terbuka** untuk sumber, objek, site, operator, ambang, satuan dan penerima aktual yang sama; eskalasi juga membandingkan tenggang dan penerima primer. Pemulihan kondisi mengakhiri episode. Migrasi tidak menghapus atau menyatukan secara retroaktif ID pesan lama yang sudah terkirim terpisah, sehingga tautan dan waktu baca lama tetap sah. Izin baca objek beserta scope/delegasi terkait diperiksa lagi saat pesan dibuka. Tidak ada akses baru karena pengguna pernah menjadi penerima. Pemrosesan katalog tidak membuat simulasi PLC atau hasil uji.
+
+## Uji ulang privat dari root MES
+
+```powershell
+$s='C:/Users/hexing-9/OpenBot/Shared'
+$p="$s/mes-rule-delivery-c35ce289"
+python tests/e2e/personal-rule-delivery.py "$s/mes-notification-rules-58c6ad58" $p 'C:/Program Files/PostgreSQL/18/bin' "$env:TEMP/qa-rule-delivery-$([guid]::NewGuid()).json"
+```
+
+Runner memulai dari biner 0058 dan satu klaster PG18 privat. Ia membuat, membaca lalu mengubah aturan sebelum upgrade dan memeriksa kembali ID/tanda baca sesudah upgrade. Pengujian eskalasi memajukan waktu awal episode di fixture, kemudian menunggu evaluator server asli. `final.json` adalah bukti per temuan; `final-regression*.json` adalah jejak regresi baca Planning, inbox dan katalog. Uji ini tanpa browser; beban dan durasi migrasi pada skala produksi belum diukur.

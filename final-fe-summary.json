@@ -1,0 +1,47 @@
+﻿[
+    {
+        "Test":  "build",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\hexing-9\\Documents\\Codex\\MES\\final-fe-build.log"
+    },
+    {
+        "Test":  "unit-53",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\hexing-9\\Documents\\Codex\\MES\\final-fe-unit-53.log"
+    },
+    {
+        "Test":  "3800",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\hexing-9\\Documents\\Codex\\MES\\final-fe-3800.log"
+    },
+    {
+        "Test":  "control-ux",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\hexing-9\\Documents\\Codex\\MES\\final-fe-control-ux.log"
+    },
+    {
+        "Test":  "saved-dialog",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\hexing-9\\Documents\\Codex\\MES\\final-fe-saved-dialog.log"
+    },
+    {
+        "Test":  "official-editor",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\hexing-9\\Documents\\Codex\\MES\\final-fe-official-editor.log"
+    },
+    {
+        "Test":  "official-recovery-focus",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\hexing-9\\Documents\\Codex\\MES\\final-fe-official-recovery-focus.log"
+    },
+    {
+        "Test":  "409",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\hexing-9\\Documents\\Codex\\MES\\final-fe-409.log"
+    },
+    {
+        "Test":  "save-lock",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\hexing-9\\Documents\\Codex\\MES\\final-fe-save-lock.log"
+    }
+]
